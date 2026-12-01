@@ -1,6 +1,16 @@
-# The engineer part: expense agent
+# The expense agent
 
-Steps 10 to 13 of the [README](../../README.md). Your job is to keep answers good after every change. All of it is ADK's own tools.
+Steps 10 to 13 of the [README](../../README.md). You keep the replies good after a change. All of it is ADK's own tools.
+
+## How it works
+
+<!-- canvas -->
+![Meet the expense agent.](../images/canvas/meet-the-expense-agent.svg)
+
+![Save a good run as a test.](../images/canvas/save-a-good-run-as-a-test.svg)
+
+![Gate the expense agent change.](../images/canvas/gate-the-expense-agent-change.svg)
+<!-- /canvas -->
 
 ## Look
 Send one claim in `adk web`. The Traces view shows each node, as in [part 2](2-look-inside-one-run.md).

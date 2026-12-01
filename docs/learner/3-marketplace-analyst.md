@@ -1,6 +1,24 @@
-# The PM part: marketplace analyst
+# The marketplace analyst
 
-Steps 4 to 9 of the [README](../../README.md). Your job is to decide what a good answer is.
+Steps 4 to 9 of the [README](../../README.md). You decide what a good answer is, then test for it.
+
+## How it works
+
+<!-- canvas -->
+![Meet the marketplace analyst.](../images/canvas/meet-the-marketplace-analyst.svg)
+
+![See how a quick look misses a fault.](../images/canvas/see-how-a-quick-look-misses-a-fault.svg)
+
+![Name each failure from real runs.](../images/canvas/name-each-failure-from-real-runs.svg)
+
+![Turn marks into a test set.](../images/canvas/turn-marks-into-a-test-set.svg)
+
+![Check with code before a judge.](../images/canvas/check-with-code-before-a-judge.svg)
+
+![Trust a judge after it agrees.](../images/canvas/trust-a-judge-after-it-agrees.svg)
+
+![Stop a bad change with a gate.](../images/canvas/stop-a-bad-change-with-a-gate.svg)
+<!-- /canvas -->
 
 ## Look
 `bun run review` asks the cheaper setup 18 questions and puts each answer in a queue.
@@ -46,4 +64,4 @@ Code checks caught two of these. A person caught the other two.
 
 The cheaper setup cost about 20 times less. The gate shows what that saving breaks.
 
-Next: [The engineer part](4-expense-agent.md)
+Next: [The expense agent](4-expense-agent.md)

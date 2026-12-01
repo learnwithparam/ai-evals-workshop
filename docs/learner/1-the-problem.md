@@ -2,6 +2,14 @@
 
 The team wants to move to a cheaper model. Is that safe?
 
+## How it works
+
+<!-- canvas -->
+![Meet the test you will build.](../images/canvas/meet-the-test-you-will-build.svg)
+
+![See the five problems every test must solve.](../images/canvas/see-the-five-problems-every-test-must-solve.svg)
+<!-- /canvas -->
+
 ## What usually happens
 Someone asks the new model five questions. The answers read well. The team says "looks fine" and ships it.
 
@@ -12,13 +20,13 @@ Someone asks the new model five questions. The answers read well. The team says 
 - An AI judge that nobody checked can pass the same fault every time.
 
 ## The five steps
-| Step | Question | Who leads |
-|---|---|---|
-| Look | What did the app really answer? | PM |
-| Name | In which ways does it fail? | PM |
-| Define | What must a good answer do, yes or no? | PM |
-| Measure | How many cases pass on each setup? | Engineer |
-| Gate | Did a case that must pass fail? | Engineer |
+| Step | Question |
+|---|---|
+| Look | What did the app really answer? |
+| Name | In which ways does it fail? |
+| Define | What must a good answer do, yes or no? |
+| Measure | How many cases pass on each setup? |
+| Gate | Did a case that must pass fail? |
 
 ## The test of this workshop
 At the end, one command answers the question with yes or no. A no names the case that failed.

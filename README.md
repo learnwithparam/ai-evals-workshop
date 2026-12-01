@@ -12,10 +12,10 @@ Today someone reads five answers, says "looks fine" and ships it. By the end, a 
 
 ## The two apps
 
-| App | What it does | Where its traces and tests live | Who leads |
-|---|---|---|---|
-| [Marketplace analyst](13-marketplace-analyst/README.md) | Answers questions about a shop's orders by writing SQL | Langfuse | PM |
-| [Expense agent](ambient-expense-agent/README.md) | Reviews expense claims of $100 or more, then waits for a person | Google ADK's own tools | Engineer |
+| App | What it does | Where its traces and tests live |
+|---|---|---|
+| [Marketplace analyst](13-marketplace-analyst/README.md) | Answers questions about a shop's orders by writing SQL | Langfuse |
+| [Expense agent](ambient-expense-agent/README.md) | Reviews expense claims of $100 or more, then waits for a person | Google ADK's own tools |
 
 Both apps do the same five steps: **look, name, define, measure, gate**.
 
@@ -62,11 +62,11 @@ Read these beside the steps. Each one shows what you should see and why it matte
 
 1. [The problem](docs/learner/1-the-problem.md)
 2. [Look inside one run](docs/learner/2-look-inside-one-run.md)
-3. [The PM part](docs/learner/3-marketplace-analyst.md)
-4. [The engineer part](docs/learner/4-expense-agent.md)
+3. [The marketplace analyst](docs/learner/3-marketplace-analyst.md)
+4. [The expense agent](docs/learner/4-expense-agent.md)
 5. [What to take home](docs/learner/5-take-home.md)
 
-## The PM part: marketplace analyst
+## Test the marketplace analyst
 
 The candidate is a cheaper model with two shorter prompts. These two settings pick it:
 
@@ -124,7 +124,7 @@ bun run gate
 
 Expect: `YES, safe to ship.`
 
-## The engineer part: expense agent
+## Test the expense agent
 
 All of this uses ADK's own tools.
 
@@ -194,7 +194,7 @@ Every model call goes through the Langfuse AI gateway. `MODEL_PROVIDER=anthropic
 ## The picture
 
 <!-- canvas -->
-![Gate the cheaper model.](docs/images/canvas/gate-the-cheaper-model.svg)
+![Stop a bad change with a gate.](docs/images/canvas/stop-a-bad-change-with-a-gate.svg)
 <!-- /canvas -->
 
 A test that runs before each change. A case that must pass and fails means no.

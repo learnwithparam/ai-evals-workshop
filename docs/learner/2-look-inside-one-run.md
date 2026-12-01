@@ -2,6 +2,12 @@
 
 A **trace** is the record of one run: each step, in order, with its time, tokens and cost.
 
+## How it works
+
+<!-- canvas -->
+![Save every run as a trace.](../images/canvas/save-every-run-as-a-trace.svg)
+<!-- /canvas -->
+
 ![One trace of the analyst in Langfuse. The tree on the left lists each step. The right side shows a month chart answer with the wrong January date.](../images/langfuse-trace.png)
 
 Read it in this order.
@@ -17,4 +23,4 @@ No error was raised. No test of "did it answer?" would catch this. A person read
 
 ![The ADK web trace view of one expense run, with each node and its time.](../images/adk-trace.png)
 
-Next: [The PM part](3-marketplace-analyst.md)
+Next: [The marketplace analyst](3-marketplace-analyst.md)

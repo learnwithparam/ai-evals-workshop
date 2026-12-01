@@ -1,5 +1,11 @@
 # What to take home
 
+## How it works
+
+<!-- canvas -->
+![Use the same five steps on your app.](../images/canvas/use-the-same-five-steps-on-your-app.svg)
+<!-- /canvas -->
+
 1. Read real runs before you score anything.
 2. Find the ways your app fails in your own traces.
 3. Use a code check wherever code can tell. Use an AI judge for the rest.

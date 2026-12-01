@@ -24,3 +24,7 @@ export function decide(results: Checked[]) {
   const safe = results.some((result) => result.mustPass) && !blockers.length;
   return { safe, blockers, passed, of: results.length };
 }
+
+// Every question is traced with this mark. The judge's rules are about a query and its answer,
+// so a refusal, which ran no query, is never sent to the judge.
+export const queriedMark = (sql: string[]) => ({ queried: sql.length ? "yes" : "no" });

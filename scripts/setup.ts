@@ -2,6 +2,7 @@ import { generateKeyPairSync, randomBytes } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { model, required } from "@bootcamp/model";
 import { $ } from "bun";
+import { CONNECTION, hasConnection } from "../13-marketplace-analyst/agent/evals/judge";
 
 // bun run setup: everything a fresh clone needs, in order. Safe to run again.
 
@@ -81,6 +82,20 @@ Then run \`bun run setup\` again.`);
   console.log(`The gateway answered: ${reply.text.trim()}`);
 }
 
+// Langfuse runs the AI judge itself, so it needs a model connection of its own.
+async function checkJudge() {
+  if (await hasConnection()) return console.log(`Langfuse has the "${CONNECTION}" connection.`);
+  const kind =
+    process.env.MODEL_PROVIDER === "openrouter"
+      ? "adapter openai, base URL https://openrouter.ai/api/v1, custom model anthropic/claude-sonnet-5.5"
+      : "adapter anthropic, custom model claude-sonnet-5-5";
+  console.error(`
+Make the judge's connection once, in Langfuse (${required("LANGFUSE_BASE_URL")}):
+  Settings, LLM Connections, add one. Provider name ${CONNECTION}, ${kind}, and your provider key.
+Then run \`bun run setup\` again.`);
+  process.exit(1);
+}
+
 step("Writing .env");
 writeEnvFile();
 step("Langfuse");
@@ -88,6 +103,8 @@ await langfuse();
 await checkProjectKeys();
 step("The gateway");
 await checkGateway();
+step("The judge");
+await checkJudge();
 step("The analyst's database");
 await $`docker compose up -d --wait`;
 await $`bunx auth@1.7.23 migrate --config packages/auth/auth.ts -y`;

@@ -50,17 +50,22 @@ Code checks caught two of these. A person caught the other two.
 ![The test set in Langfuse with the input, expected output and must pass flag of each case.](../images/langfuse-dataset.png)
 
 ## The AI judge
-`bun run judge` asks a model to mark the same answers with the three rules in [judge.md](../../13-marketplace-analyst/agent/evals/judge.md).
+The judge is a Langfuse evaluator named `analyst-judge`. It reads each answer that ran a query, and saves a true or false score with one line on why. Its three rules are in [judge.md](../../13-marketplace-analyst/agent/evals/judge.md).
 
-- One answer yes or no per rule. No score.
+![The Evaluators page in Langfuse with analyst-judge marked healthy.](../images/langfuse-evaluator.png)
+
+- One yes or no for all three rules. No scale.
+- `bun run judge` compares its verdicts with your marks.
 - It must catch every answer you failed, and agree on at least 9 in 10.
-- Ours first agreed on 16 of 18. Both misses were filters in the query. We added one rule line, and it agreed on 18 of 18.
+- Ours agreed on 17 of 18 and missed no fail. On 18 new answers it agreed on all 18.
 
 ## The gate
-`bun run gate` runs the test set again and looks only at the cases that must pass.
+`bun run gate` runs the test set as a Langfuse experiment. Code checks and the judge score each answer. The gate then looks only at the cases that must pass.
 
-- Our cheaper setup passed 16 of 21. Two failed cases must pass, so the answer was **no**.
-- Today's setup passed 21 of 21, so the answer was **yes**.
+![Two experiment runs side by side in Langfuse, each case with its code check and judge verdict.](../images/langfuse-compare.png)
+
+- Our cheaper setup passed 17 of 21. Two failed cases must pass, so the answer was **no**.
+- Today's setup passed 20 of 21, and the failed case did not have to pass, so the answer was **yes**.
 
 The cheaper setup cost about 20 times less. The gate shows what that saving breaks.
 

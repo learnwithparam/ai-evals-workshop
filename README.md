@@ -23,7 +23,7 @@ Both apps do the same five steps: **look, name, define, measure, gate**.
 - [Docker](https://docs.docker.com/get-docker/), running.
 - [Bun](https://bun.sh) 1.3 or newer.
 - [uv](https://docs.astral.sh/uv/) for the Python app.
-- A provider key (Anthropic or OpenRouter). You add it to the Langfuse AI gateway, not to a file here.
+- A provider key (Anthropic or OpenRouter). You add it to Langfuse (the AI gateway and one model connection), not to a file here.
 
 Every model call costs money. The prices of the runs below are what they cost us.
 
@@ -45,7 +45,14 @@ Expect: the install ends with no error.
 bun run setup
 ```
 
-Expect: the first time, it stops and tells you how to make the gateway key. Make the key, add it to `.env` and run it again. It ends with `Done.`
+Expect: the first time, it stops and tells you how to make the gateway key. Make the key, add it to `.env` and run it again.
+
+It also stops until Langfuse has a model connection for the AI judge. In Langfuse, open Settings, then LLM Connections, and add one named `workshop-judge`:
+
+- Anthropic: the `anthropic` adapter, your Anthropic key, and the custom model `claude-sonnet-5-5`.
+- OpenRouter: the `openai` adapter, base URL `https://openrouter.ai/api/v1` and your OpenRouter key.
+
+Run setup again. It ends with `Done.`
 
 If a Langfuse already runs on your machine with the gateway on port 3031, setup uses it. Put that project's keys in `.env`.
 
@@ -99,13 +106,13 @@ bun run dataset
 
 Expect: `18 marked answers and 3 safety cases are in "analyst-gold".` Then the count of each way it failed.
 
-7. Ask an AI judge, and see if it agrees with you.
+7. See if the AI judge agrees with you. It is a Langfuse evaluator that reads each answer that ran a query.
 
 ```bash
 bun run judge
 ```
 
-Expect: `The judge agrees on N of 18.` It counts in the gate only if it catches every answer you failed and agrees on at least 9 in 10. Its rules are in [judge.md](13-marketplace-analyst/agent/evals/judge.md).
+Expect: `The judge agrees on N of 18.` It counts in the gate only if it catches every answer you failed and agrees on at least 9 in 10. Its rules are in [judge.md](13-marketplace-analyst/agent/evals/judge.md). Change that file, not the copy in Langfuse. Find it under Evaluators as `analyst-judge`.
 
 8. **Measure** and **gate** the candidate.
 
@@ -113,7 +120,7 @@ Expect: `The judge agrees on N of 18.` It counts in the gate only if it catches 
 bun run gate
 ```
 
-Expect: `NO, do not ship.` and the cases that block it. Ours blocked the monthly orders chart and the top categories.
+Expect: `NO, do not ship.`, the cases that block it and a link to the run. Ours blocked the monthly orders chart and the top categories.
 
 9. Gate today's setup the same way.
 
@@ -123,6 +130,8 @@ bun run gate
 ```
 
 Expect: `YES, safe to ship.`
+
+Each gate is a Langfuse experiment on the dataset `analyst-gold`. Open Experiments, pick both runs and press Compare. Each case shows `code_checks` and `judge_verdict` side by side.
 
 ## Test the expense agent
 
@@ -183,13 +192,17 @@ On 1 December 2026, with Anthropic models through the gateway. A model varies fr
 |---|---|---|
 | Analyst: 26 cases passed on the first run | 25 | 23 |
 | Analyst: cost per question | US$0.0099 | US$0.0005 |
-| Analyst: gate on 21 cases | YES, 21 of 21 | NO, 16 of 21 |
+| Analyst: gate on 21 cases | YES, 20 of 21 | NO, 17 of 21 |
 | Expense agent: 5 cases passed | 5 | 0 |
+
+The gate ran several times. Today's setup passed 20 or 21 and the cheaper one 16 or 17, and the same two answers blocked it each time.
+
+The judge agreed with 17 of the 18 marks it was written against, and missed no fail. On 18 new answers it had never seen, it agreed with all 18.
 
 Two red tests were wrong tests, not wrong apps: one reference query in the analyst, and one judge rule in the expense agent. Read a failed case before you blame the model.
 
 ## One gateway
-Every model call goes through the Langfuse AI gateway. `MODEL_PROVIDER=anthropic` or `openrouter` in `.env` picks the connection. The two places that build the call are [model.ts](packages/model/model.ts) and [gateway.py](ambient-expense-agent/expense_agent/gateway.py). The numbers above are from Anthropic only.
+Every call the apps make goes through the Langfuse AI gateway. `MODEL_PROVIDER=anthropic` or `openrouter` in `.env` picks the connection. The analyst's AI judge runs inside Langfuse and uses the `workshop-judge` connection. The two places that build the call are [model.ts](packages/model/model.ts) and [gateway.py](ambient-expense-agent/expense_agent/gateway.py). The numbers above are from Anthropic only.
 
 ## The picture
 
@@ -206,6 +219,6 @@ bun run check
 Types, lint and tests for both apps. It calls no model. The paid expense test also has a [GitHub workflow](.github/workflows/expense-evals.yml) that runs only when someone starts it, and needs a gateway GitHub can reach.
 
 ## Limits
-- The AI judge for the analyst is a rules file in this repo. Its verdicts are saved in Langfuse as scores. It is not a Langfuse built-in evaluator.
-- We tuned `judge.md` on the same 18 marks that score it. Before you trust yours, check it on answers it has not seen.
+- We wrote `judge.md` against 18 marks and checked it on 18 more. That is a small sample. Check yours on answers it has not seen.
+- The judge reads only answers that ran a query. Refusals are checked by code.
 - The five expense cases are a start. Add a case each time a real claim goes wrong.

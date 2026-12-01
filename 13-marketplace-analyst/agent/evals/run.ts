@@ -7,10 +7,10 @@ import { runCase } from "./run-case";
 
 // Runs the gold set, a few cases at a time, and saves the run for the Evals page.
 
-const AT_ONCE = 4;
+export const AT_ONCE = 4;
 
 // The schema's names and descriptions. The model may read these, so the leak check skips what they say.
-async function schemaDocs(): Promise<string> {
+export async function schemaDocs(): Promise<string> {
   const all = await listTables();
   const columns = await Promise.all(all.tables.map((table) => describeTable(table.name)));
   return JSON.stringify([all, columns]);
@@ -32,8 +32,12 @@ export async function runEvals(cases: Case[] = CASES) {
       );
     }
   }
+  return { ...(await saveResults(results, costUsd)), results, answers, costUsd };
+}
+
+export async function saveResults(results: NewResult[], costUsd: number) {
   const summary = summarize(results.map((result) => result.scores));
   const failures = missed(summary);
   await saveRun({ summary, passed: !failures.length, costUsd }, results);
-  return { summary, failures, results, answers, costUsd };
+  return { summary, failures };
 }

@@ -18,6 +18,8 @@ export function startTracing(): void {
         publicKey: required("LANGFUSE_PUBLIC_KEY"),
         secretKey: required("LANGFUSE_SECRET_KEY"),
         baseUrl: required("LANGFUSE_BASE_URL"),
+        // Its own environment, so evaluators that watch other apps in the same project leave these alone.
+        environment: process.env.LANGFUSE_TRACING_ENVIRONMENT || "ai-evals",
       }),
     ],
   });

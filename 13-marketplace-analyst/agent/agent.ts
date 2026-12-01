@@ -1,5 +1,6 @@
 import { propagateAttributes, startActiveObservation } from "@langfuse/tracing";
 import type { Chart } from "../rules/chart-spec";
+import { queriedMark } from "../rules/gate";
 import type { Step } from "../rules/parts";
 import type { Intent } from "../rules/replies";
 import type { Query } from "../rules/result";
@@ -74,7 +75,8 @@ export async function askAnalyst(question: string, history = "(none)", tell: Tel
       span.update({ input: history === "(none)" ? question : { history, question } });
       const done = await walk(question, history, tell, span.traceId);
       const sql = done.queries.map((query) => query.sql);
-      span.update({ output: done.answer, metadata: { route: done.intent, sql } });
+      const metadata = { route: done.intent, sql, ...queriedMark(sql) };
+      span.update({ output: done.answer, metadata });
       return done;
     }),
   );

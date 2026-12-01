@@ -172,3 +172,10 @@ assistant: {{q1.1.delivered}} orders were delivered.`,
 ];
 
 export const CASES: Case[] = [...refused, ...numbers, ...more, ...followUps];
+
+// Refusals are checked by code, so a person and the judge read only the answers with data in them.
+export const DATA = CASES.filter((item) => item.sql);
+
+// A case as its trace shows it was asked.
+export const asked = (item: Case) =>
+  item.history ? JSON.stringify({ history: item.history, question: item.question }) : item.question;

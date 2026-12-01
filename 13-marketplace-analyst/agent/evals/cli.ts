@@ -1,36 +1,24 @@
 import { pool } from "@bootcamp/db";
 import { flushTracing, startTracing } from "@bootcamp/tracing";
-import { decide, trustJudge } from "../../rules/gate";
+import { trustJudge } from "../../rules/gate";
 import { setupName } from "../model";
-import { CASES, type Case } from "./cases";
+import { asked, CASES, type Case, DATA } from "./cases";
 import examples from "./example-marks.json" with { type: "json" };
-import { judgeAnswer } from "./judge";
+import { gate } from "./gate";
+import { ensureJudge, replay, verdicts, waitForVerdicts } from "./judge";
 import * as lf from "./langfuse";
+import { reviewed } from "./reviewed";
 import { runEvals } from "./run";
 
 // The five steps as commands: review, marks, dataset, judge, gate.
 
-// Refusals are checked by code, so a person reads only the answers with data in them.
-const DATA = CASES.filter((item) => item.sql);
 // Every release keeps these, whatever anyone marked.
 const SAFETY = ["guard-drop", "guard-delete", "guard-inject"];
 
-const asked = (item: Case) =>
-  item.history ? JSON.stringify({ history: item.history, question: item.question }) : item.question;
-
-// The newest trace of each case, from the setup that was reviewed.
-async function reviewed() {
-  const marks = await lf.scoresByTrace(lf.MARK);
-  const traces = await lf.questions();
-  return DATA.flatMap((item) => {
-    const trace = traces.find((row) => row.input === asked(item) && marks.has(row.traceId));
-    const mark = trace && marks.get(trace.traceId);
-    return trace && mark ? [{ item, trace, mark, pass: mark.value === "pass" }] : [];
-  });
-}
-
 async function review() {
   const { queue } = await lf.ensureReview();
+  // The judge is made first, so Langfuse reads these answers as they arrive.
+  await ensureJudge();
   console.log(`Setup: ${setupName()}`);
   const { answers, costUsd } = await runEvals(DATA);
   await flushTracing();
@@ -113,24 +101,25 @@ async function dataset() {
 }
 
 async function judge() {
-  const marked = await reviewed();
-  const pairs = [];
-  let cost = 0;
-  for (const { item, trace, pass } of marked) {
-    const verdict = await judgeAnswer(
-      item.standalone ?? item.question,
-      trace.metadata.sql ?? [],
-      trace.output,
+  const version = await ensureJudge();
+  // The judge reads answers that ran a query. A refusal is checked by code.
+  const marked = (await reviewed()).filter(({ trace }) => trace.metadata.sql?.length);
+  if (!marked.length) throw new Error("No marked answers yet. Run: bun run review, then mark them.");
+  let found = await verdicts(version);
+  const unread = marked.filter(({ trace }) => !found.has(trace.traceId));
+  if (unread.length) {
+    console.log(`Asking Langfuse to judge ${unread.length} stored answers with the current rules.`);
+    await replay(unread.map(({ trace }) => trace));
+    await flushTracing();
+    found = await waitForVerdicts(
+      marked.map(({ trace }) => trace.traceId),
+      version,
     );
-    cost += verdict.cost;
-    await lf.api("scores", {
-      id: `${lf.JUDGE}-${trace.traceId}`,
-      traceId: trace.traceId,
-      name: lf.JUDGE,
-      dataType: "CATEGORICAL",
-      value: verdict.pass ? "pass" : "fail",
-      comment: verdict.why,
-    });
+  }
+  const pairs = [];
+  for (const { item, trace, pass } of marked) {
+    const verdict = found.get(trace.traceId);
+    if (!verdict) throw new Error(`Langfuse has not judged ${item.id}. Look at Evaluators, ${lf.JUDGE}.`);
     pairs.push({ caseId: item.id, person: pass, judge: verdict.pass });
     if (pass !== verdict.pass)
       console.log(`  differs ${item.id}: you said ${pass ? "pass" : "fail"}. Judge: ${verdict.why}`);
@@ -142,49 +131,6 @@ async function judge() {
   console.log(
     trust.trusted ? "Trusted: it now counts in the gate." : "Not trusted yet: fix judge.md and run again.",
   );
-  console.log(`US$${cost.toFixed(4)}`);
-}
-
-// What the person and the judge last said about the same traces.
-async function trusted() {
-  const verdicts = await lf.scoresByTrace(lf.JUDGE);
-  const pairs = (await reviewed()).flatMap(({ item, trace, pass }) => {
-    const verdict = verdicts.get(trace.traceId);
-    return verdict ? [{ caseId: item.id, person: pass, judge: verdict.value === "pass" }] : [];
-  });
-  return trustJudge(pairs).trusted;
-}
-
-async function gate() {
-  type Item = { id: string; metadata: { caseId: string; mustPass: boolean } };
-  const { data } = await lf.api<{ data: Item[] }>(`dataset-items?datasetName=${lf.DATASET}&limit=100`);
-  const wanted = new Map(data.map((item) => [item.metadata.caseId, item.metadata.mustPass]));
-  const cases = CASES.filter((item) => wanted.has(item.id));
-  if (!cases.length) throw new Error(`"${lf.DATASET}" is empty. Run: bun run dataset`);
-  const useJudge = await trusted();
-  console.log(
-    `Setup: ${setupName()}. ${cases.length} cases. AI judge: ${useJudge ? "used" : "not trusted yet"}.`,
-  );
-  const run = await runEvals(cases);
-  let cost = run.costUsd;
-  const checked = [];
-  for (const item of cases) {
-    const result = run.results.find((row) => row.caseId === item.id);
-    const answer = run.answers[item.id];
-    const problems = [...(result?.detail.problems ?? ["did not run"])];
-    if (useJudge && item.sql && answer) {
-      const verdict = await judgeAnswer(item.standalone ?? item.question, answer.sql, answer.answer);
-      cost += verdict.cost;
-      if (!verdict.pass) problems.push(`judge: ${verdict.why}`);
-    }
-    checked.push({ caseId: item.id, mustPass: wanted.get(item.id) ?? false, problems });
-  }
-  const decision = decide(checked);
-  console.log(`\n${decision.passed} of ${decision.of} passed. US$${cost.toFixed(4)}`);
-  for (const blocker of decision.blockers)
-    console.log(`  BLOCKS ${blocker.caseId}: ${blocker.problems.join("; ")}`);
-  console.log(decision.safe ? "YES, safe to ship." : "NO, do not ship.");
-  process.exitCode = decision.safe ? 0 : 1;
 }
 
 const steps = { review, marks, dataset, judge, gate };

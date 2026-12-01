@@ -26,7 +26,8 @@ dev = [
 
 [tool.uv]
 package = false
-default-groups = ["deploy"]
+# A plain `uv sync` must bring the test tools. The Dockerfile leaves them out with --no-dev.
+default-groups = ["deploy", "dev"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

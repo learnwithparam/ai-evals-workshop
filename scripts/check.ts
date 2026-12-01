@@ -12,6 +12,7 @@ const steps: [string, () => Promise<unknown>][] = [
     "Tests",
     () => $`bun test --path-ignore-patterns '**/agent.test.ts' --path-ignore-patterns '**/e2e.test.ts'`,
   ],
+  ["Expense agent lockfile", () => $`uv lock --check`.cwd(expense)],
   ["Expense agent lint", () => $`uv run ruff check .`.cwd(expense)],
   ["Expense agent format", () => $`uv run ruff format --check .`.cwd(expense)],
   // The paid test (uv run pytest -m paid) is left out here by pyproject.toml.

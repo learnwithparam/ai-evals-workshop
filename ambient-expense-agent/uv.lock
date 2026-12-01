@@ -134,7 +134,7 @@ wheels = [
 name = "ambient-expense-agent"
 version = "0.1.0"
 source = { virtual = "." }
-default-groups = ["deploy"]
+default-groups = ["deploy", "dev"]
 dependencies = [
     { name = "anthropic" },
     { name = "fastapi" },

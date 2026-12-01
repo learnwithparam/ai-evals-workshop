@@ -11,6 +11,7 @@
 3. Use a code check wherever code can tell. Use an AI judge for the rest.
 4. Trust a judge only after it agrees with a person.
 5. Block a release on the cases that matter, not on an average.
+6. After a release, watch live answers and add each failure to the test set.
 
 ## Start on Monday
 - Read 20 real runs of your app. Mark each pass or fail with one line on why.
@@ -19,4 +20,4 @@
 - When a case fails, fix one thing, run the cases again and compare.
 
 ## Next week
-Observability: what to watch while the app runs, in this same repo.
+Observability in depth, in this same repo.

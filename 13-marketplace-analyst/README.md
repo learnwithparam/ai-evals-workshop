@@ -60,5 +60,5 @@ flowchart LR
 | `agent/evals/run-case.ts` | One case asked and checked by code |
 | `agent/evals/cli.ts` | `review`, `marks`, `dataset`, `judge`, `gate` |
 | `agent/evals/judge.md` | The three rules the AI judge reads |
-| `rules/gate.ts` | When the judge is trusted, and when the gate says yes |
+| `rules/gate.ts` | When the judge is trusted, what a case added from a trace needs, and when the gate says yes |
 | `rules/bars.ts` | The bar for each code check |

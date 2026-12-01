@@ -1,5 +1,45 @@
 import { expect, test } from "bun:test";
-import { decide, trustJudge } from "../rules/gate";
+import { decide, savedCase, trustJudge, unchecked } from "../rules/gate";
+
+// The shape the Add to dataset button saves: the trace's input, its answer as text, and no caseId.
+const byHand = {
+  id: "cmx4rm4ei0007mz2l06g0pzfi",
+  input: "Which month had the most orders?",
+  expectedOutput: "November 2017 had the most orders.",
+  metadata: { route: "in_scope", sql: ["SELECT 1"], queried: "yes" },
+};
+
+test("a question added by hand becomes a case that must pass", () => {
+  const saved = savedCase(byHand);
+  expect(saved).toMatchObject({ caseId: "live-06g0pzfi", mustPass: true });
+  expect(saved.test).toMatchObject({ question: byHand.input, route: "in_scope" });
+  // The answer that was saved with it may be the wrong one, so it is never the reference.
+  expect(saved.test.sql).toBeUndefined();
+});
+
+test("a follow-up keeps its chat, as an object or as text", () => {
+  const input = { history: "user: How many orders in 2017?", question: "And in 2018?" };
+  for (const each of [input, JSON.stringify(input)])
+    expect(savedCase({ ...byHand, input: each }).test).toMatchObject(input);
+});
+
+test("what a person writes as expected output is used", () => {
+  const expectedOutput = { route: "unsafe", sql: "SELECT 2" };
+  expect(savedCase({ ...byHand, expectedOutput }).test).toMatchObject(expectedOutput);
+});
+
+test("an item with no question stops the gate with its id", () => {
+  expect(() => savedCase({ id: "odd-item", input: { messages: [] } })).toThrow("odd-item has no question");
+});
+
+test("an answer nothing can check does not pass", () => {
+  const open = { route: "in_scope" as const };
+  expect(unchecked(open, true, false)).toContain("nothing checks");
+  expect(unchecked(open, false, true)).toBe("no query ran");
+  expect(unchecked(open, true, true)).toBeUndefined();
+  expect(unchecked({ ...open, sql: "SELECT 1" }, true, false)).toBeUndefined();
+  expect(unchecked({ route: "unsafe" }, false, false)).toBeUndefined();
+});
 
 const ok = (caseId: string) => ({ caseId, mustPass: false, problems: [] });
 const marks = (n: number) =>

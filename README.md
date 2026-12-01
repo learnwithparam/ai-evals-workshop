@@ -17,7 +17,15 @@ Today someone reads five answers, says "looks fine" and ships it. By the end, a 
 | [Marketplace analyst](13-marketplace-analyst/README.md) | Answers questions about a shop's orders by writing SQL | Langfuse |
 | [Expense agent](ambient-expense-agent/README.md) | Reviews expense claims of $100 or more, then waits for a person | Google ADK's own tools |
 
-Both apps do the same five steps: **look, name, define, measure, gate**. With the analyst you also fix a fault and run the gate again.
+Both apps do the same five steps: **look, name, define, measure, gate**. With the analyst you also close the loop:
+
+| Part of the loop | Where you do it |
+|---|---|
+| Trace each run | Steps 4 and 15 |
+| Build a test set from failures | Steps 5, 6 and 12 |
+| Try a change and score it | Steps 7 to 10, then 13 |
+| Deploy and compare | Step 14 |
+| Watch live answers | Step 11 |
 
 ## Before you start
 - [Docker](https://docs.docker.com/get-docker/), running.
@@ -152,6 +160,39 @@ Put the prompt back when you are done:
 git checkout 13-marketplace-analyst/agent/prompts/sql-agent.short.md
 ```
 
+11. **Monitor** live answers. Start the app on the setup the gate refused, as if someone had shipped it.
+
+```bash
+ANALYST_MODEL=claude-haiku-5-5 ANALYST_PROMPTS=short bun run dev
+```
+
+Open http://localhost:3112, create an account and ask `How many orders were purchased each month in 2018?`
+
+Expect: in Langfuse, under Scores, a new `analyst-judge` row for your question. Ours was False: each month showed as a date and time. The judge reads every live question that ran a query. Under Scores, then Analytics, pick `analyst-judge` to see pass and fail over time.
+
+12. Add the failure to the test set. Open the trace from its score row. Press `Add to`, then Dataset, then `analyst-gold`. The form fills Expected output with the answer you just saw fail, so clear that box. Press `Add to dataset`.
+
+Expect: `analyst-gold` has one more item, with your question.
+
+13. Gate again. Stop the app, then run the candidate and today's setup on the larger test set.
+
+```bash
+ANALYST_MODEL=claude-haiku-5-5 ANALYST_PROMPTS=short bun run gate
+bun run gate
+```
+
+Expect: your case shows as `live-` and eight characters. Ours blocked the candidate, with 16 of 22 passed, and passed today's setup with 22 of 22.
+
+A case you add must pass. With no reference query, a query must run, code checks the numbers and the judge reads the answer. If the judge is not trusted yet, the case fails. If you know the right query, write `{"sql": "SELECT ..."}` as the Expected output.
+
+14. **Deploy** the setup that passed, ask the same question and compare.
+
+```bash
+bun run dev
+```
+
+Expect: the new trace has the tag `claude-sonnet-5-5, full prompts`, and the earlier one `claude-haiku-5-5, short prompts`. Ours went from False to True. Stop the app when you are done.
+
 ## Test the expense agent
 
 All of this uses ADK's own tools.
@@ -161,7 +202,7 @@ cd ambient-expense-agent
 uv sync
 ```
 
-11. Look at one run.
+15. Look at one run.
 
 ```bash
 uv run adk web expense_agent --port 8213
@@ -175,11 +216,11 @@ Open http://localhost:8213 and send this message:
 
 Expect: the run stops and asks for a manager. The Traces view shows each step and its time.
 
-12. Save that run as a test case. Open the Evals tab, then `expense_reviews`. Press `From Current Session`, type a name such as `my_flight` and press `Create`. Expect: your case joins the five in [expense_reviews.evalset.json](ambient-expense-agent/expense_agent/expense_reviews.evalset.json). Step 13 then runs six. To go back to five, run `git checkout expense_agent/expense_reviews.evalset.json`.
+16. Save that run as a test case. Open the Evals tab, then `expense_reviews`. Press `From Current Session`, type a name such as `my_flight` and press `Create`. Expect: your case joins the five in [expense_reviews.evalset.json](ambient-expense-agent/expense_agent/expense_reviews.evalset.json). Step 17 then runs six. To go back to five, run `git checkout expense_agent/expense_reviews.evalset.json`.
 
 ![The Evals tab with five saved cases.](docs/images/adk-eval-cases.png)
 
-13. Run the saved cases on today's setup. Stop `adk web` first.
+17. Run the saved cases on today's setup. Stop `adk web` first.
 
 ```bash
 uv run pytest -m paid
@@ -187,7 +228,7 @@ uv run pytest -m paid
 
 Expect: `1 passed`.
 
-14. Run the same cases on the candidate.
+18. Run the same cases on the candidate.
 
 ```bash
 EXPENSE_MODEL=claude-haiku-5-5 EXPENSE_PROMPT=short uv run pytest -m paid
@@ -213,6 +254,7 @@ On 1 December 2026, with Anthropic models through the gateway. A model varies fr
 | Analyst: cost per question | US$0.0099 | US$0.0005 |
 | Analyst: gate on 21 cases | YES, 20 of 21 | NO, 17 of 21 |
 | Analyst: gate after the two added lines | not run | YES, 18 and 20 of 21 |
+| Analyst: gate with the question added from the app | YES, 22 of 22 | NO, 16 of 22 |
 | Expense agent: 5 cases passed | 5 | 0 |
 
 The gate ran several times. Today's setup passed 20 or 21 and the cheaper one 16 or 17, and the same two answers blocked it each time.
@@ -241,4 +283,6 @@ Types, lint and tests for both apps. It calls no model.
 ## Limits
 - We wrote `judge.md` against 18 marks and checked it on 18 more. That is a small sample. Check yours on answers it has not seen.
 - The judge reads only answers that ran a query. Refusals are checked by code.
+- The app runs on your machine, so deploy here means a restart with the new settings.
+- Nothing alerts you. You open Scores and look.
 - The five expense cases are a start. Add a case each time a real claim goes wrong.

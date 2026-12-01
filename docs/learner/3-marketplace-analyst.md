@@ -1,6 +1,6 @@
 # The marketplace analyst
 
-Steps 4 to 10 of the [README](../../README.md). You decide what a good answer is, then test for it.
+Steps 4 to 14 of the [README](../../README.md). You decide what a good answer is, then test for it.
 
 ## How it works
 
@@ -20,6 +20,8 @@ Steps 4 to 10 of the [README](../../README.md). You decide what a good answer is
 ![Stop a bad change with a gate.](../images/canvas/stop-a-bad-change-with-a-gate.svg)
 
 ![Fix one fault then run the test again.](../images/canvas/fix-one-fault-then-run-the-test-again.svg)
+
+![Watch live answers after a release.](../images/canvas/watch-live-answers-after-a-release.svg)
 <!-- /canvas -->
 
 ## Look
@@ -84,5 +86,32 @@ Add two lines to the end of [sql-agent.short.md](../../13-marketplace-analyst/ag
 Run the gate on the cheaper setup again. Ours said **yes** twice, with 18 and then 20 of 21, at the same low cost. Compare the two runs under Experiments.
 
 We wrote the lines after reading these cases. So they prove the two faults are fixed, not that every new question is safe. Add a case each time a real run fails.
+
+## Monitor live answers
+A gate checks only the questions you saved. People ask others. So the judge also reads every live question that ran a query.
+
+We started the app on the cheaper setup, as if it had shipped, and asked for the 2018 orders by month. Under Scores in Langfuse, that answer was **False**. Each month showed as a date and time.
+
+![The Scores page in Langfuse filtered to analyst-judge, one row per answer with true or false and why.](../images/langfuse-scores.png)
+
+Under Scores, then Analytics, pick `analyst-judge`. You see pass and fail over time.
+
+![The Analytics tab with the count of true and false verdicts over time.](../images/langfuse-trend.png)
+
+## Add the failure to the test set
+Open the failed trace, press `Add to`, then Dataset, then `analyst-gold`. Clear Expected output first. The form fills it with the wrong answer.
+
+![The Add item to datasets form, with the question as input and an empty expected output.](../images/langfuse-add.png)
+
+![The items of analyst-gold, the question added from the app at the top.](../images/langfuse-added.png)
+
+Run the gate again. The cheaper setup failed this case with the others, 16 of 22. Today's setup passed 22 of 22. Your test set now holds a question that came from real use.
+
+## Deploy and compare
+Restart the app on the setup that passed and ask again. Each trace carries its setup as a tag, so you can tell the two apart. Our new answer showed months as `2018-01`, and the judge said **True**.
+
+![The new trace, tagged with today's model and prompts, with a true verdict from the judge.](../images/langfuse-deploy.png)
+
+Then you are back at the start: watch, add what fails, run the gate.
 
 Next: [The expense agent](4-expense-agent.md)

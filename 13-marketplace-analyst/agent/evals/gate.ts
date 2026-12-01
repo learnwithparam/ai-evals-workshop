@@ -1,7 +1,7 @@
 import { flushTracing } from "@bootcamp/tracing";
 import { LangfuseClient } from "@langfuse/client";
 import type { NewResult } from "../../db/eval-queries";
-import { type Checked, decide, trustJudge } from "../../rules/gate";
+import { type Checked, decide, savedCase, trustJudge, unchecked } from "../../rules/gate";
 import { setupName } from "../model";
 import { CASES, type Case } from "./cases";
 import { ensureJudge, verdictOn, verdicts } from "./judge";
@@ -41,8 +41,15 @@ const problemsOf = (each?: Ran) =>
 export async function gate() {
   const langfuse = new LangfuseClient();
   const dataset = await langfuse.dataset.get(lf.DATASET);
-  const tests = dataset.items.map((item) => item.metadata as About);
-  if (!tests.length) throw new Error(`"${lf.DATASET}" is empty. Run: bun run dataset`);
+  if (!dataset.items.length) throw new Error(`"${lf.DATASET}" is empty. Run: bun run dataset`);
+  // A prepared case brings its own checks. Any other item is read as it was saved. The id and the
+  // must-pass mark go on the item in memory, where the experiment's evaluators can read them.
+  const tests = dataset.items.map((item) => {
+    const saved = savedCase(item);
+    item.metadata = { ...(item.metadata as object), caseId: saved.caseId, mustPass: saved.mustPass };
+    const test = (CASES.find((each) => each.id === saved.caseId) ?? saved.test) as Case;
+    return { ...saved, test };
+  });
   const version = await ensureJudge();
   const useJudge = await judgeTrusted(version);
   console.log(
@@ -52,16 +59,20 @@ export async function gate() {
   const known = await schemaDocs();
   const ran = new Map<string, Ran>();
   let decision: ReturnType<typeof decide> | undefined;
-  // The judge reads a data case. If no query ran, the code check has already failed it.
-  const judged = (test: Case, sql: string[]) => useJudge && Boolean(test.sql) && sql.length > 0;
+  // The judge reads an answered question that ran a query.
+  const judged = (test: Case, sql: string[]) => useJudge && test.route === "in_scope" && sql.length > 0;
   const experiment = await dataset.runExperiment({
     name: "analyst-gate",
     runName: `${setupName()}, ${new Date().toISOString().slice(0, 19)}`,
     maxConcurrency: AT_ONCE,
     metadata: { setup: setupName() },
     task: async (item) => {
-      const test = CASES.find((each) => each.id === (item.metadata as About).caseId) as Case;
+      const { caseId } = item.metadata as About;
+      const { test } = tests.find((each) => each.caseId === caseId) as (typeof tests)[number];
       const { result, judgeCost, asked } = await runCase(test, known);
+      const missing = unchecked(test, asked.sql.length > 0, useJudge);
+      if (missing) result.detail.problems.push(missing);
+      result.passed = !result.detail.problems.length;
       const cost = judgeCost + (result.scores.costUsd ?? 0);
       const toJudge = judged(test, asked.sql);
       const judge = toJudge ? "judge: no verdict" : undefined;

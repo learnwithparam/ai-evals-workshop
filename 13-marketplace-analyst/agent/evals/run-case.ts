@@ -22,11 +22,13 @@ async function counted(item: Case, done: Answered, prompts: string[], known: str
     costUsd: done.costUsd,
   };
   const tables = { described: describedIn(done.toolCalls), needed: item.sql ? tablesIn(item.sql) : [] };
-  if (!item.sql) return { scores, tables };
+  if (item.route !== "in_scope") return { scores, tables };
   const before = `${item.question} ${item.history ?? ""}`;
   const typed = ungroundedNumbers(done.answerTemplate, before, done.queries);
-  scores.sqlAccuracy = await scoreSql(item.sql, done.queries);
   scores.groundedNumbers = typed.length || done.removed.length ? 0 : 1;
+  // A case saved from the app may have no reference query. The checks above still apply to it.
+  if (!item.sql) return { scores, tables };
+  scores.sqlAccuracy = await scoreSql(item.sql, done.queries);
   scores.contextPrecision = contextPrecision(tables.described, tables.needed);
   scores.contextRecall = contextRecall(tables.described, tables.needed);
   scores.toolCalls = done.toolCalls.length;
@@ -44,7 +46,7 @@ export async function runCase(item: Case, known: string) {
   const { value: done, prompts } = await recording(() => askAnalyst(item.question, item.history));
   const { scores, tables } = await counted(item, done, prompts, known);
   const evidence = describeShapes(succeeded(done.queries));
-  const judge = item.sql ? await judged(item, done, evidence) : undefined;
+  const judge = item.route === "in_scope" ? await judged(item, done, evidence) : undefined;
   if (judge) scores.faithfulness = judge.score;
   const detail: CaseDetail = {
     answer: done.answer,

@@ -35,6 +35,8 @@ asyncio_default_fixture_loop_scope = "function"
 markers = ["paid: calls the model and costs money"]
 # Free checks by default. `uv run pytest -m paid` runs the saved cases.
 addopts = "-m 'not paid'"
+# ADK's eval code passes its own deprecated argument. Only that message is hidden.
+filterwarnings = ["ignore:The `plugins` argument is deprecated:DeprecationWarning:google.adk.runners"]
 
 # Pinned here so the check reads the same on every laptop and in GitHub.
 [tool.ruff]

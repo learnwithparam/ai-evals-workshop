@@ -80,7 +80,7 @@ export ANALYST_MODEL=claude-haiku-5-5 ANALYST_PROMPTS=short
 bun run review
 ```
 
-Expect: `18 answers are in the queue "analyst-review".` Ours cost under US$0.02.
+Expect: `18 answers are in the queue "analyst-review".` Ours cost about US$0.08.
 
 5. **Name** and **define.** In Langfuse, open Human annotation, then `analyst-review`. Read each answer.
    - `analyst-mark`: pass or fail. Then press the speech bubble beside it and write one line on why.

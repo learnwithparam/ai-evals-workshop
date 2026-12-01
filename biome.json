@@ -1,0 +1,43 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "files": {
+    "includes": [
+      "**",
+      "!langfuse",
+      "!**/.next",
+      "!**/node_modules",
+      "!**/.venv",
+      "!**/.playwright-cli",
+      "!**/.adk",
+      "!**/*.evalset.json",
+      "!**/.ruff_cache",
+      "!**/.pytest_cache",
+      "!**/next-env.d.ts",
+      "!**/*.md",
+      "!docs/images"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 110
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended"
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  }
+}

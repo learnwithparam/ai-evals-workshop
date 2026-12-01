@@ -1,0 +1,35 @@
+{
+  "name": "ai-evals-workshop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "13-marketplace-analyst"
+  ],
+  "scripts": {
+    "setup": "bun scripts/setup.ts",
+    "dev": "bun scripts/dev.ts",
+    "seed": "bun run --cwd 13-marketplace-analyst seed",
+    "check": "bun scripts/check.ts",
+    "gate": "bun run --cwd 13-marketplace-analyst gate",
+    "review": "bun run --cwd 13-marketplace-analyst review",
+    "marks": "bun run --cwd 13-marketplace-analyst marks",
+    "dataset": "bun run --cwd 13-marketplace-analyst dataset",
+    "judge": "bun run --cwd 13-marketplace-analyst judge"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/bun": "1.4.5",
+    "@types/node": "26.6.10",
+    "@types/react": "19.3.2",
+    "@types/react-dom": "19.3.0",
+    "playwright": "1.63.0",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@bootcamp/model": "workspace:*",
+    "@bootcamp/products": "workspace:*",
+    "ai": "7.0.181"
+  }
+}

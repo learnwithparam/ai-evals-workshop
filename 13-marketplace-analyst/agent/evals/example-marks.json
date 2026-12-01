@@ -1,0 +1,30 @@
+{
+  "setup": "claude-haiku-5-5, short prompts",
+  "blocks": ["sql-year", "sql-late-share", "sql-status", "follow-status"],
+  "faults": {
+    "sql-monthly": {
+      "when": ":00:00",
+      "why": "January is shown as 2017-12-31 22:00:00. Nobody can read the months.",
+      "mode": "unreadable label",
+      "blocks": true
+    },
+    "sql-top-categories": {
+      "when": "497,970.94",
+      "why": "Cancelled orders were left out. Nobody asked for that, so the sales figure changed.",
+      "mode": "changed meaning",
+      "blocks": true
+    },
+    "sql-score": {
+      "when": "per review",
+      "why": "One average was asked and two were given.",
+      "mode": "confusing answer",
+      "blocks": false
+    },
+    "follow-year": {
+      "when": "Here is what the query returned",
+      "why": "A dump of column names, not an answer.",
+      "mode": "confusing answer",
+      "blocks": false
+    }
+  }
+}

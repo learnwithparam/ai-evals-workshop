@@ -1,0 +1,15 @@
+# What to take home
+
+1. Read real runs before you score anything.
+2. Find the ways your app fails in your own traces.
+3. Use a code check wherever code can tell. Use an AI judge for the rest.
+4. Trust a judge only after it agrees with a person.
+5. Block a release on the cases that matter, not on an average.
+
+## Start on Monday
+- Read 20 real runs of your app. Mark each pass or fail with one line on why.
+- Group the lines. Fix the largest group first.
+- Save those runs as cases, and run them before each model or prompt change.
+
+## Next week
+Observability: what to watch while the app runs, in this same repo.

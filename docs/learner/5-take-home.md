@@ -16,6 +16,7 @@
 - Read 20 real runs of your app. Mark each pass or fail with one line on why.
 - Group the lines. Fix the largest group first.
 - Save those runs as cases, and run them before each model or prompt change.
+- When a case fails, fix one thing, run the cases again and compare.
 
 ## Next week
 Observability: what to watch while the app runs, in this same repo.

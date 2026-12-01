@@ -1,6 +1,6 @@
 # The marketplace analyst
 
-Steps 4 to 9 of the [README](../../README.md). You decide what a good answer is, then test for it.
+Steps 4 to 10 of the [README](../../README.md). You decide what a good answer is, then test for it.
 
 ## How it works
 
@@ -18,6 +18,8 @@ Steps 4 to 9 of the [README](../../README.md). You decide what a good answer is,
 ![Trust a judge after it agrees.](../images/canvas/trust-a-judge-after-it-agrees.svg)
 
 ![Stop a bad change with a gate.](../images/canvas/stop-a-bad-change-with-a-gate.svg)
+
+![Fix one fault then run the test again.](../images/canvas/fix-one-fault-then-run-the-test-again.svg)
 <!-- /canvas -->
 
 ## Look
@@ -68,5 +70,19 @@ The judge is a Langfuse evaluator named `analyst-judge`. It reads each answer th
 - Today's setup passed 20 of 21, and the failed case did not have to pass, so the answer was **yes**.
 
 The cheaper setup cost about 20 times less. The gate shows what that saving breaks.
+
+## Fix it and run it again
+Read the cases that blocked. One showed a month as a date. The short prompt had lost the rule about month labels.
+
+Add two lines to the end of [sql-agent.short.md](../../13-marketplace-analyst/agent/prompts/sql-agent.short.md):
+
+```text
+- Label a month as YYYY-MM.
+- Do not filter out rows the question did not ask to leave out.
+```
+
+Run the gate on the cheaper setup again. Ours said **yes** twice, with 18 and then 20 of 21, at the same low cost. Compare the two runs under Experiments.
+
+We wrote the lines after reading these cases. So they prove the two faults are fixed, not that every new question is safe. Add a case each time a real run fails.
 
 Next: [The expense agent](4-expense-agent.md)

@@ -17,7 +17,7 @@ Today someone reads five answers, says "looks fine" and ships it. By the end, a 
 | [Marketplace analyst](13-marketplace-analyst/README.md) | Answers questions about a shop's orders by writing SQL | Langfuse |
 | [Expense agent](ambient-expense-agent/README.md) | Reviews expense claims of $100 or more, then waits for a person | Google ADK's own tools |
 
-Both apps do the same five steps: **look, name, define, measure, gate**.
+Both apps do the same five steps: **look, name, define, measure, gate**. With the analyst you also fix a fault and run the gate again.
 
 ## Before you start
 - [Docker](https://docs.docker.com/get-docker/), running.
@@ -68,7 +68,7 @@ Expect: `All checks passed.`
 Read these beside the steps. Each one shows what you should see and why it matters.
 
 1. [The problem](docs/learner/1-the-problem.md)
-2. [Look inside one run](docs/learner/2-look-inside-one-run.md)
+2. [Write and read a trace](docs/learner/2-look-inside-one-run.md)
 3. [The marketplace analyst](docs/learner/3-marketplace-analyst.md)
 4. [The expense agent](docs/learner/4-expense-agent.md)
 5. [What to take home](docs/learner/5-take-home.md)
@@ -133,6 +133,25 @@ Expect: `YES, safe to ship.`
 
 Each gate is a Langfuse experiment on the dataset `analyst-gold`. Open Experiments, pick both runs and press Compare. Each case shows `code_checks` and `judge_verdict` side by side.
 
+10. **Fix** and run it again. Add these two lines to the end of [sql-agent.short.md](13-marketplace-analyst/agent/prompts/sql-agent.short.md).
+
+```text
+- Label a month as YYYY-MM.
+- Do not filter out rows the question did not ask to leave out.
+```
+
+```bash
+ANALYST_MODEL=claude-haiku-5-5 ANALYST_PROMPTS=short bun run gate
+```
+
+Expect: `YES, safe to ship.` Ours passed 18 and then 20 of 21. A model varies, so read any case that still blocks.
+
+Put the prompt back when you are done:
+
+```bash
+git checkout 13-marketplace-analyst/agent/prompts/sql-agent.short.md
+```
+
 ## Test the expense agent
 
 All of this uses ADK's own tools.
@@ -142,7 +161,7 @@ cd ambient-expense-agent
 uv sync
 ```
 
-10. Look at one run.
+11. Look at one run.
 
 ```bash
 uv run adk web expense_agent --port 8213
@@ -156,11 +175,11 @@ Open http://localhost:8213 and send this message:
 
 Expect: the run stops and asks for a manager. The Traces view shows each step and its time.
 
-11. Save that run as a test case. Open the Evals tab, press `Create Evaluation Set`, then `From Current Session`. Five cases are already saved in [expense_reviews.evalset.json](ambient-expense-agent/expense_agent/expense_reviews.evalset.json).
+12. Save that run as a test case. Open the Evals tab, press `Create Evaluation Set`, then `From Current Session`. Five cases are already saved in [expense_reviews.evalset.json](ambient-expense-agent/expense_agent/expense_reviews.evalset.json).
 
 ![The Evals tab with five saved cases.](docs/images/adk-eval-cases.png)
 
-12. Run the saved cases on today's setup. Stop `adk web` first.
+13. Run the saved cases on today's setup. Stop `adk web` first.
 
 ```bash
 uv run pytest -m paid
@@ -168,7 +187,7 @@ uv run pytest -m paid
 
 Expect: `1 passed`.
 
-13. Run the same cases on the candidate.
+14. Run the same cases on the candidate.
 
 ```bash
 EXPENSE_MODEL=claude-haiku-5-5 EXPENSE_PROMPT=short uv run pytest -m paid
@@ -193,6 +212,7 @@ On 1 December 2026, with Anthropic models through the gateway. A model varies fr
 | Analyst: 26 cases passed on the first run | 25 | 23 |
 | Analyst: cost per question | US$0.0099 | US$0.0005 |
 | Analyst: gate on 21 cases | YES, 20 of 21 | NO, 17 of 21 |
+| Analyst: gate after the two added lines | not run | YES, 18 and 20 of 21 |
 | Expense agent: 5 cases passed | 5 | 0 |
 
 The gate ran several times. Today's setup passed 20 or 21 and the cheaper one 16 or 17, and the same two answers blocked it each time.
@@ -216,7 +236,7 @@ A test that runs before each change. A case that must pass and fails means no.
 ```bash
 bun run check
 ```
-Types, lint and tests for both apps. It calls no model. The paid expense test also has a [GitHub workflow](.github/workflows/expense-evals.yml) that runs only when someone starts it, and needs a gateway GitHub can reach.
+Types, lint and tests for both apps. It calls no model.
 
 ## Limits
 - We wrote `judge.md` against 18 marks and checked it on 18 more. That is a small sample. Check yours on answers it has not seen.

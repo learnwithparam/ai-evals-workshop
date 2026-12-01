@@ -1,6 +1,6 @@
 # The expense agent
 
-Steps 10 to 13 of the [README](../../README.md). You keep the replies good after a change. All of it is ADK's own tools.
+Steps 11 to 14 of the [README](../../README.md). You keep the replies good after a change. All of it is ADK's own tools.
 
 ## How it works
 

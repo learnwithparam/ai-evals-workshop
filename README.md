@@ -175,7 +175,7 @@ Open http://localhost:8213 and send this message:
 
 Expect: the run stops and asks for a manager. The Traces view shows each step and its time.
 
-12. Save that run as a test case. Open the Evals tab, press `Create Evaluation Set`, then `From Current Session`. Five cases are already saved in [expense_reviews.evalset.json](ambient-expense-agent/expense_agent/expense_reviews.evalset.json).
+12. Save that run as a test case. Open the Evals tab, then `expense_reviews`. Press `From Current Session`, type a name such as `my_flight` and press `Create`. Expect: your case joins the five in [expense_reviews.evalset.json](ambient-expense-agent/expense_agent/expense_reviews.evalset.json). Step 13 then runs six. To go back to five, run `git checkout expense_agent/expense_reviews.evalset.json`.
 
 ![The Evals tab with five saved cases.](docs/images/adk-eval-cases.png)
 

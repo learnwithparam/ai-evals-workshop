@@ -12,6 +12,8 @@ const steps: [string, () => Promise<unknown>][] = [
     "Tests",
     () => $`bun test --path-ignore-patterns '**/agent.test.ts' --path-ignore-patterns '**/e2e.test.ts'`,
   ],
+  // Both files are copies from learnwithparam/teach. Change them there, then copy.
+  ["Learner pages", () => $`bun scripts/learner-clarity.mjs`],
   ["Expense agent lockfile", () => $`uv lock --check`.cwd(expense)],
   ["Expense agent lint", () => $`uv run ruff check .`.cwd(expense)],
   ["Expense agent format", () => $`uv run ruff format --check .`.cwd(expense)],

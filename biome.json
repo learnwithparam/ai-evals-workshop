@@ -14,7 +14,9 @@
       "!**/.pytest_cache",
       "!**/next-env.d.ts",
       "!**/*.md",
-      "!docs/images"
+      "!docs/images",
+      "!scripts/learner-clarity.mjs",
+      "!scripts/plain-english.mjs"
     ]
   },
   "formatter": {

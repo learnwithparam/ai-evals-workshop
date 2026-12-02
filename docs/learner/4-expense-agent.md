@@ -20,7 +20,7 @@ In the Evals tab, a run you liked becomes a test case.
 
 ![The ADK Evals tab with five saved expense cases.](../images/adk-eval-cases.png)
 
-The five saved cases are a team dinner, a flight with a receipt, a vague claim, gift cards for a buyer, and a note that asks to skip review.
+Five cases are saved. They are a team dinner, a flight with a receipt, a vague claim, gift cards for a buyer and a note to skip review.
 
 ## Two kinds of rule
 1. **Code.** Did the agent raise the alert, then ask a person? This costs nothing and never changes its mind.

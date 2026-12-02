@@ -18,6 +18,8 @@
 - Group the lines. Fix the largest group first.
 - Save those runs as cases, and run them before each model or prompt change.
 - When a case fails, fix one thing, run the cases again and compare.
+- **PM:** read the 20 runs with your engineer. For each fail, decide if it must pass before a release.
+- **Engineer:** run the cases before the next model, prompt or tool change, and stop the release on a must-pass fail.
 
 ## Next week
 Observability in depth, in this same repo.

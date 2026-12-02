@@ -1,14 +1,18 @@
 # AI evals workshop
 
 ## Objective
-The team wants to move to a cheaper model. Is that safe?
+Your AI feature gave good answers in the demo. Then a real user asked something nobody tried. The answer read well, and it was wrong. Nothing raised an error.
 
-Today someone reads five answers, says "looks fine" and ships it. By the end, a test made from real runs says yes or no, and names the case that failed.
+Most teams check an AI change the same way. Someone asks five questions, reads five answers, says "looks fine" and ships it. That misses the answer that breaks.
+
+An **eval** is a test for an AI feature. You build it from real answers your app gave. A person marks each one pass or fail, and writes why. Some cases must pass before any release.
+
+In this workshop you build one for a real app. Today's change is a cheaper model, but the same test checks any change: a new prompt, a new tool or new data. At the end, one command says yes or no. A no names the case that broke.
 
 ## Who it is for
-- Product managers who decide what a good answer is.
-- Engineers who keep answers good when the model or the prompt changes.
-- Not for you if you want a score such as "helpful: 4.2 out of 5". A score like that names no failure.
+- Product managers. You wrote "the assistant answers accurately", and nobody can say if one answer meets it. Here you turn that line into cases that pass or fail.
+- Engineers. Today each model or prompt change is a guess. Here you get a test that says what got worse, and in which case.
+- Not for you if you want one score, such as "helpful: 4.2 out of 5". A score like that does not tell you what to fix.
 
 ## The two apps
 
@@ -17,7 +21,9 @@ Today someone reads five answers, says "looks fine" and ships it. By the end, a 
 | [Marketplace analyst](13-marketplace-analyst/README.md) | Answers questions about a shop's orders by writing SQL | Langfuse |
 | [Expense agent](ambient-expense-agent/README.md) | Reviews expense claims of $100 or more, then waits for a person | Google ADK's own tools |
 
-Both apps do the same five steps: **look, name, define, measure, gate**. With the analyst you also close the loop:
+Both apps go through the same five steps. First you **look** at real answers and **name** the ways they fail. Then you **define** what a good answer must do, as yes or no. You **measure** how many cases pass on each setup. Last, the **gate** says no if a case that must pass has failed.
+
+With the analyst you go one step further. A **trace** is the record of one run: each step, its time and its cost. You watch live traces after a release, and add each new failure to the test set.
 
 | Part of the loop | Where you do it |
 |---|---|

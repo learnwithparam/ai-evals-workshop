@@ -1,6 +1,32 @@
 # The problem
 
-The team wants to move to a cheaper model. Is that safe?
+## A wrong answer that reads well
+A seller asks our analyst app for the number of orders in each month, January to August 2018. The app writes a query, runs it and answers. The answer reads well. But the first month shows as December 2017.
+
+No error was raised. No alert went off. In a demo, nobody would notice.
+
+## How it got through
+The team wanted a cheaper model. Someone asked it five questions and read five answers. They all looked fine, so the team shipped it.
+
+Most teams check an AI change this way. People call it a vibe check. It misses three things.
+- Five questions rarely include the one that breaks.
+- A wrong answer often reads as well as a right one.
+- Nobody wrote down what a good answer must do, so nobody can say this one fails.
+
+## What it costs you
+- **If you are a PM:** you wrote "answers questions accurately". Is a month shown as the wrong date accurate? The team argues about it. The seller who saw it leaves and files no ticket.
+- **If you are an engineer:** each model or prompt change is a guess. A score of 4.2 out of 5 went down, but it does not say what broke.
+
+## What an eval is
+An **eval** is a test for an AI feature. It has three parts.
+- **Cases:** real questions your app was asked, with the answers it gave.
+- **A check on each case:** pass or fail. Code checks what code can tell, such as the numbers. An **AI judge**, a model that reads the answer against your rules, checks the rest. It counts only once it agrees with a person.
+- **Must-pass cases:** the ones that stop a release when they fail.
+
+For a PM, the eval is the spec, written as cases. For an engineer, it is the test suite. How many fails you accept is a choice you make together.
+
+## Today's change
+The team still wants the cheaper model. It costs about 20 times less. We find out if it is safe. The same steps work for any change: a new prompt, a new tool or new data.
 
 ## How it works
 
@@ -15,15 +41,6 @@ The team wants to move to a cheaper model. Is that safe?
 
 ![Make the test safe to trust.](../images/canvas/make-the-test-safe-to-trust.svg)
 <!-- /canvas -->
-
-## What usually happens
-Someone asks the new model five questions. The answers read well. The team says "looks fine" and ships it.
-
-## Why that fails
-- Five answers miss the questions that break.
-- A wrong answer often reads as well as a right one.
-- A score such as "helpful: 4.2 out of 5" does not say what broke.
-- An AI judge that nobody checked can pass the same fault every time.
 
 ## The five steps
 | Step | Question |

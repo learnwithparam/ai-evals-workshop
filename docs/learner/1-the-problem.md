@@ -8,6 +8,12 @@ The team wants to move to a cheaper model. Is that safe?
 ![Meet the test you will build.](../images/canvas/meet-the-test-you-will-build.svg)
 
 ![See the five problems every test must solve.](../images/canvas/see-the-five-problems-every-test-must-solve.svg)
+
+![See how a team checks a change today.](../images/canvas/see-how-a-team-checks-a-change-today.svg)
+
+![Look inside the release test.](../images/canvas/look-inside-the-release-test.svg)
+
+![Make the test safe to trust.](../images/canvas/make-the-test-safe-to-trust.svg)
 <!-- /canvas -->
 
 ## What usually happens

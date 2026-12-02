@@ -5,7 +5,9 @@ Steps 4 to 14 of the [README](../../README.md). You decide what a good answer is
 ## How it works
 
 <!-- canvas -->
-![Meet the marketplace analyst.](../images/canvas/meet-the-marketplace-analyst.svg)
+![Follow one month question from trace to gate.](../images/canvas/follow-one-month-question-from-trace-to-gate.svg)
+
+![Meet the marketplace analyst as our first app.](../images/canvas/meet-the-marketplace-analyst-as-our-first-app.svg)
 
 ![See how a quick look misses a fault.](../images/canvas/see-how-a-quick-look-misses-a-fault.svg)
 
@@ -22,6 +24,8 @@ Steps 4 to 14 of the [README](../../README.md). You decide what a good answer is
 ![Fix one fault then run the test again.](../images/canvas/fix-one-fault-then-run-the-test-again.svg)
 
 ![Watch live answers after a release.](../images/canvas/watch-live-answers-after-a-release.svg)
+
+![Look at the release test that runs today.](../images/canvas/look-at-the-release-test-that-runs-today.svg)
 <!-- /canvas -->
 
 ## Look

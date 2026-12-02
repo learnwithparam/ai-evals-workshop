@@ -5,7 +5,7 @@ Steps 15 to 18 of the [README](../../README.md). You keep the replies good after
 ## How it works
 
 <!-- canvas -->
-![Meet the expense agent.](../images/canvas/meet-the-expense-agent.svg)
+![Meet the expense agent as our second app.](../images/canvas/meet-the-expense-agent-as-our-second-app.svg)
 
 ![Save a good run as a test.](../images/canvas/save-a-good-run-as-a-test.svg)
 

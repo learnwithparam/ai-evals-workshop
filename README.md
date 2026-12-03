@@ -61,7 +61,7 @@ bun run setup
 
 Expect: the first time, it writes `.env` and stops. Put your key in `.env` as `ANTHROPIC_API_KEY` (or `OPENROUTER_API_KEY` with `MODEL_PROVIDER=openrouter`).
 
-Run setup again. In Langfuse it makes the gateway connection, a gateway key and the AI judge's connection, `workshop-judge`. It ends with `Done.` If Langfuse is ever reset, run setup again and it makes them anew.
+Run setup again. In Langfuse it makes the gateway connection, a gateway key and the AI judge's connection, `workshop-judge`. It also adds the prices of the two models. It ends with `Done.` If Langfuse is ever reset, run setup again and it makes them anew.
 
 
 If a Langfuse already runs on your machine with the gateway on port 3031, setup uses it. Put that project's keys in `.env`.

@@ -1,6 +1,7 @@
 import { generateKeyPairSync, randomBytes } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { model, required } from "@bootcamp/model";
+import { priceOf, readPrices } from "@bootcamp/model/cost";
 import { $ } from "bun";
 import { CONNECTION, hasConnection } from "../13-marketplace-analyst/agent/evals/judge";
 
@@ -239,11 +240,47 @@ Then run \`bun run setup\` again.`);
   process.exit(1);
 }
 
+// Langfuse ships prices only for older Claude models, and the apps' spending cap refuses a model it
+// cannot price. Dollars per token from https://platform.claude.com/docs/en/about-claude/pricing
+// (Haiku 5.5 at prompts up to 100K tokens). A model Langfuse already prices keeps its price.
+const PRICES = {
+  "claude-sonnet-5-5": { input: 2e-6, output: 10e-6, read: 0.1e-6, write: 2.5e-6 },
+  "claude-haiku-5-5": { input: 0.1e-6, output: 0.5e-6, read: 0.01e-6, write: 0.125e-6 },
+};
+async function addPrices() {
+  const rows = await readPrices();
+  for (const [name, price] of Object.entries(PRICES)) {
+    if (priceOf(rows, name)) continue;
+    await api("models", "POST", {
+      modelName: name,
+      matchPattern: `(?i)^(anthropic[:/])?${name.replace(/-5-5$/, "-5[-.]5")}$`,
+      unit: "TOKENS",
+      pricingTiers: [
+        {
+          name: "Standard",
+          isDefault: true,
+          priority: 0,
+          conditions: [],
+          prices: {
+            input: price.input,
+            output: price.output,
+            cache_read_input_tokens: price.read,
+            cache_creation_input_tokens: price.write,
+          },
+        },
+      ],
+    });
+    console.log(`Added the price of ${name} to Langfuse.`);
+  }
+}
+
 step("Writing .env");
 writeEnvFile();
 step("Langfuse");
 await langfuse();
 await checkProjectKeys();
+step("Model prices");
+await addPrices();
 step("The gateway");
 await checkGateway();
 step("The judge");

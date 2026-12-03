@@ -1,7 +1,7 @@
 import { required } from "./model";
 
 // What one call cost in dollars. Claude's reply states tokens, not money, so the tokens are priced
-// with Langfuse's own price for the model. No price table is kept in this repo.
+// with Langfuse's own price for the model. `bun run setup` adds the prices Langfuse lacks.
 
 export type Usage = {
   inputTokens?: number;
@@ -32,7 +32,7 @@ export function tokenCost(usage: Usage, price: Record<string, number>): number {
   );
 }
 
-async function readPrices(): Promise<PriceRow[]> {
+export async function readPrices(): Promise<PriceRow[]> {
   const login = btoa(`${required("LANGFUSE_PUBLIC_KEY")}:${required("LANGFUSE_SECRET_KEY")}`);
   const rows: PriceRow[] = [];
   for (let page = 1; ; page += 1) {

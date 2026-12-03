@@ -54,6 +54,19 @@ async function langfuse() {
   throw new Error("Langfuse did not start. Run `docker compose -f langfuse/docker-compose.yml logs`.");
 }
 
+// One call to Langfuse's public API, with the project keys in .env.
+async function api(path: string, method = "GET", body?: unknown) {
+  const login = btoa(`${required("LANGFUSE_PUBLIC_KEY")}:${required("LANGFUSE_SECRET_KEY")}`);
+  const response = await fetch(`${required("LANGFUSE_BASE_URL")}/api/public/${path}`, {
+    method,
+    headers: { Authorization: `Basic ${login}`, "content-type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!response.ok) throw new Error(`Langfuse ${path}: ${response.status} ${await response.text()}`);
+  return response;
+}
+
 async function checkProjectKeys() {
   const login = btoa(`${required("LANGFUSE_PUBLIC_KEY")}:${required("LANGFUSE_SECRET_KEY")}`);
   const response = await fetch(`${required("LANGFUSE_BASE_URL")}/api/public/projects`, {
@@ -63,21 +76,139 @@ async function checkProjectKeys() {
   if (!response.ok) throw new Error(`Langfuse refused the project keys in .env (${response.status}).`);
 }
 
-// One tiny paid call proves the connection, the gateway key and the provider together.
+// The provider key in .env, if there is one. Setup copies it into Langfuse; the apps never read it.
+const provider = () => (process.env.MODEL_PROVIDER === "openrouter" ? "openrouter" : "anthropic");
+const providerKey = () =>
+  process.env[provider() === "openrouter" ? "OPENROUTER_API_KEY" : "ANTHROPIC_API_KEY"] || "";
+
+// The gateway's connections and keys have no public API, so setup signs in as the workshop user
+// and calls the Langfuse web app's own API, as its pages do. Pinned to the Langfuse 4 image.
+const ORG = "workshop";
+async function signIn() {
+  const base = required("LANGFUSE_BASE_URL");
+  const jar = new Map<string, string>();
+  const keep = (response: Response) => {
+    for (const line of response.headers.getSetCookie()) {
+      const pair = line.split(";")[0] ?? "";
+      const at = pair.indexOf("=");
+      jar.set(pair.slice(0, at), pair.slice(at + 1));
+    }
+  };
+  const cookie = () => [...jar].map(([name, value]) => `${name}=${value}`).join("; ");
+  const signal = () => AbortSignal.timeout(30_000);
+  const csrf = await fetch(`${base}/api/auth/csrf`, { signal: signal() });
+  keep(csrf);
+  const { csrfToken } = (await csrf.json()) as { csrfToken: string };
+  const login = new URLSearchParams({
+    csrfToken,
+    email: "learner@workshop.local",
+    password: "workshop-password",
+    json: "true",
+  });
+  keep(
+    await fetch(`${base}/api/auth/callback/credentials`, {
+      method: "POST",
+      redirect: "manual",
+      signal: signal(),
+      headers: { "content-type": "application/x-www-form-urlencoded", cookie: cookie() },
+      body: login,
+    }),
+  );
+  return async <T>(procedure: string, input: Record<string, unknown>, read = false): Promise<T> => {
+    const json = JSON.stringify({ json: { orgId: ORG, ...input } });
+    const response = read
+      ? await fetch(`${base}/api/trpc/${procedure}?input=${encodeURIComponent(json)}`, {
+          headers: { cookie: cookie() },
+          signal: signal(),
+        })
+      : await fetch(`${base}/api/trpc/${procedure}`, {
+          method: "POST",
+          headers: { "content-type": "application/json", cookie: cookie() },
+          body: json,
+          signal: signal(),
+        });
+    const body = (await response.json()) as {
+      result?: { data: { json: T } };
+      error?: { json: { message: string } };
+    };
+    if (!body.result)
+      throw new Error(`Langfuse ${procedure}: ${body.error?.json.message ?? response.status}`);
+    return body.result.data.json;
+  };
+}
+
+type Call = Awaited<ReturnType<typeof signIn>>;
+
+// Points the gateway at the workshop project, so every call is a trace there, and makes the
+// connection named after the provider. Both are kept as they are when they already exist.
+async function prepareGateway(call: Call) {
+  const { isConfigured } = await call<{ isConfigured: boolean }>("aiGateway.getSetupStatus", {}, true);
+  if (!isConfigured) {
+    const projects = (await (await api("projects")).json()) as { data: { id: string }[] };
+    const project = projects.data[0]?.id;
+    if (!project) throw new Error("Langfuse has no project for the gateway to record into.");
+    await call("aiGateway.updateConfig", { defaultIngestionProjectId: project, ingestionMode: "FULL" });
+    console.log("Set the gateway to record every call in the workshop project.");
+  }
+  const { data } = await call<{ data: { name: string }[] }>("aiGateway.listConnections", {}, true);
+  if (data.some((item) => item.name === provider())) return;
+  await call("aiGateway.createConnection", {
+    name: provider(),
+    provider: provider().toUpperCase(),
+    credential: providerKey(),
+  });
+  console.log(`Made the gateway connection "${provider()}" from the key in .env.`);
+}
+
+// Makes a gateway key and writes it to .env.
+async function makeGatewayKey(call: Call) {
+  const key = await call<{ secretKey: string }>("aiGateway.createApiKey", { name: "workshop" });
+  const text = readFileSync(".env", "utf8");
+  const line = `GATEWAY_KEY=${key.secretKey}`;
+  const next = /^GATEWAY_KEY=.*$/m.test(text)
+    ? text.replace(/^GATEWAY_KEY=.*$/m, line)
+    : `${text}\n${line}\n`;
+  writeFileSync(".env", next, { mode: 0o600 });
+  process.env.GATEWAY_KEY = key.secretKey;
+  console.log("Made a gateway key and wrote it to .env.");
+}
+
+// 401: this Langfuse does not know the key (a fresh Langfuse forgets every key). 403: it knows the
+// key but may not use the gateway.
+const refused = (error: unknown) =>
+  typeof error === "object" &&
+  error !== null &&
+  "statusCode" in error &&
+  (error.statusCode === 401 || error.statusCode === 403);
+
+// One tiny paid call proves the connection, the gateway key and the provider together. With a
+// provider key in .env, setup makes whatever the gateway lacks, and replaces a key it refuses.
 async function checkGateway() {
+  const call = providerKey() ? await signIn() : undefined;
+  if (call) await prepareGateway(call);
+  if (!process.env.GATEWAY_KEY && call) await makeGatewayKey(call);
   if (!process.env.GATEWAY_KEY) {
     console.error(`
-Make the gateway key once, in Langfuse (${required("LANGFUSE_BASE_URL")}, learner@workshop.local / workshop-password):
+Put your provider key in .env as ANTHROPIC_API_KEY (or OPENROUTER_API_KEY), and setup makes the
+gateway connection and key itself. Or make them by hand in Langfuse (${required("LANGFUSE_BASE_URL")},
+learner@workshop.local / workshop-password):
   1. AI Gateway, Connections: add your provider key, and name the connection anthropic (or openrouter).
   2. AI Gateway, Keys: create a key, and put it in .env as GATEWAY_KEY.
 Then run \`bun run setup\` again.`);
     process.exit(1);
   }
   const { generateText } = await import("ai");
-  const reply = await generateText({
-    model: model("claude-haiku-5-5"),
-    maxOutputTokens: 128,
-    prompt: "Reply with the word ready.",
+  const ask = () =>
+    generateText({
+      model: model("claude-haiku-5-5"),
+      maxOutputTokens: 128,
+      prompt: "Reply with the word ready.",
+    });
+  const reply = await ask().catch(async (error) => {
+    if (!refused(error) || !call) throw error;
+    console.log("The gateway refused the key in .env, so setup makes a new one.");
+    await makeGatewayKey(call);
+    return ask();
   });
   console.log(`The gateway answered: ${reply.text.trim()}`);
 }
@@ -85,6 +216,18 @@ Then run \`bun run setup\` again.`);
 // Langfuse runs the AI judge itself, so it needs a model connection of its own.
 async function checkJudge() {
   if (await hasConnection()) return console.log(`Langfuse has the "${CONNECTION}" connection.`);
+  if (providerKey()) {
+    const openrouter = provider() === "openrouter";
+    await api("llm-connections", "PUT", {
+      provider: CONNECTION,
+      adapter: openrouter ? "openai" : "anthropic",
+      secretKey: providerKey(),
+      ...(openrouter ? { baseURL: "https://openrouter.ai/api/v1" } : {}),
+      customModels: [openrouter ? "anthropic/claude-sonnet-5.5" : "claude-sonnet-5-5"],
+      withDefaultModels: !openrouter,
+    });
+    return console.log(`Made the "${CONNECTION}" connection from the key in .env.`);
+  }
   const kind =
     process.env.MODEL_PROVIDER === "openrouter"
       ? "adapter openai, base URL https://openrouter.ai/api/v1, custom model anthropic/claude-sonnet-5.5"

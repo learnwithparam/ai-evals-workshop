@@ -37,7 +37,7 @@ With the analyst you go one step further. A **trace** is the record of one run: 
 - [Docker](https://docs.docker.com/get-docker/), running.
 - [Bun](https://bun.sh) 1.3 or newer.
 - [uv](https://docs.astral.sh/uv/) for the Python app.
-- A provider key (Anthropic or OpenRouter). You add it to Langfuse (the AI gateway and one model connection), not to a file here.
+- A provider key (Anthropic or OpenRouter). You put it in `.env`, and setup copies it into Langfuse.
 
 Every model call costs money. The prices of the runs below are what they cost us.
 
@@ -59,14 +59,10 @@ Expect: the install ends with no error.
 bun run setup
 ```
 
-Expect: the first time, it stops and tells you how to make the gateway key. Make the key, add it to `.env` and run it again.
+Expect: the first time, it writes `.env` and stops. Put your key in `.env` as `ANTHROPIC_API_KEY` (or `OPENROUTER_API_KEY` with `MODEL_PROVIDER=openrouter`).
 
-It also stops until Langfuse has a model connection for the AI judge. In Langfuse, open Settings, then LLM Connections, and add one named `workshop-judge`:
+Run setup again. In Langfuse it makes the gateway connection, a gateway key and the AI judge's connection, `workshop-judge`. It ends with `Done.` If Langfuse is ever reset, run setup again and it makes them anew.
 
-- Anthropic: the `anthropic` adapter, your Anthropic key, and the custom model `claude-sonnet-5-5`.
-- OpenRouter: the `openai` adapter, base URL `https://openrouter.ai/api/v1` and your OpenRouter key.
-
-Run setup again. It ends with `Done.`
 
 If a Langfuse already runs on your machine with the gateway on port 3031, setup uses it. Put that project's keys in `.env`.
 

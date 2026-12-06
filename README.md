@@ -81,7 +81,8 @@ Read these beside the steps. Each one shows what you should see and why it matte
 2. [Write and read a trace](docs/learner/2-look-inside-one-run.md)
 3. [The marketplace analyst](docs/learner/3-marketplace-analyst.md)
 4. [The expense agent](docs/learner/4-expense-agent.md)
-5. [What to take home](docs/learner/5-take-home.md)
+5. [Pick the right grader for each risk](docs/learner/5-pick-the-grader.md)
+6. [What to take home](docs/learner/6-take-home.md)
 
 ## Test the marketplace analyst
 
@@ -288,5 +289,13 @@ Types, lint and tests for both apps. It calls no model.
 - We wrote `judge.md` against 18 marks and checked it on 18 more. That is a small sample. Check yours on answers it has not seen.
 - The judge reads only answers that ran a query. Refusals are checked by code.
 - The app runs on your machine, so deploy here means a restart with the new settings.
-- Nothing alerts you. You open Scores and look.
+- Nothing alerts you. You open Scores and look. See [Beyond the workshop](#beyond-the-workshop-alerts) for what teams add.
 - The five expense cases are a start. Add a case each time a real claim goes wrong.
+
+## Beyond the workshop: alerts
+Langfuse has an Alerts page. It can send a message to Slack, a webhook, GitHub Actions or PagerDuty when cost, quality or speed moves out of range. This repo sets up none of them, so nothing alerts you here. We did not test an alert on the judge's score. Teams add one of two things.
+
+- **A nightly job.** It reads every score of 0 from the Langfuse API, and adds those traces to a queue such as `daily-triage`. A person reviews the queue each morning.
+- **A message on a bad score.** Open Alerts, pick where the message goes, and choose what to watch. Test it on your own score before you rely on it.
+
+For example, a leak check that fails should reach a person in minutes. A tone check can wait for the morning queue.

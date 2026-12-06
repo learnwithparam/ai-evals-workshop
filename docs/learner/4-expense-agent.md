@@ -38,4 +38,4 @@ The cheaper setup raised every alert. Its replies dropped the risk level, and mo
 - `adk eval` can print `PASSED` when the judge did not run. Read the details, or use `uv run pytest -m paid`.
 - One of our rules asked for the wrong words and failed a good reply. When a case fails, read the reply before you blame the model.
 
-Next: [What to take home](5-take-home.md)
+Next: [Pick the right grader for each risk](5-pick-the-grader.md)

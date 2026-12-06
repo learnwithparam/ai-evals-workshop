@@ -39,17 +39,42 @@ The team still wants the cheaper model. It costs about 20 times less. We find ou
 
 ![Look inside the release test.](../images/canvas/look-inside-the-release-test.svg)
 
+![Follow the six layers from log to release.](../images/canvas/follow-the-six-layers-from-log-to-release.svg)
+
 ![Make the test safe to trust.](../images/canvas/make-the-test-safe-to-trust.svg)
 <!-- /canvas -->
 
+## Six layers, in this order
+The test has six **layers**. A layer is one part of the test with one job. Each layer exists because the one before it cannot do that job alone.
+
+```mermaid
+flowchart LR
+  A[Trace] --> B[Review queue] --> C[Test set] --> D[Judge] --> E[Experiment] --> F[Gate]
+```
+
+| Layer | What it is | Why we need it | Where to find it |
+|---|---|---|---|
+| Trace | The record of one run: the question, the query, the rows, the answer, the time and the cost. | A final answer does not say if the query or the data was wrong. | Langfuse, Tracing |
+| Review queue | A list of runs that wait for a person to mark them pass or fail. | A trace shows what happened. It does not say what good looks like. | Langfuse, Human annotation |
+| Test set | The marked runs, saved as cases you can run again. | A queue is read once. A test set stays and grows. | Langfuse, Datasets |
+| Judge | A model that reads each answer against your rules. | People cannot reread 21 answers after every change. | Langfuse, Evaluators |
+| Experiment | One run of every case on one setup, with a score for each. | A fix for one case can break another. Two runs side by side show it. | Langfuse, Datasets, Experiments |
+| Gate | One command that says yes or no. | A chart does not stop a release. A command can. | Your terminal |
+
+For example, the month question starts as a trace. A person marks it as a fail and names the fault. It joins the test set.
+
+Then the judge learns to catch it. An experiment shows the cheaper setup fails it. The gate says no.
+
 ## The five steps
-| Step | Question |
-|---|---|
-| Look | What did the app really answer? |
-| Name | In which ways does it fail? |
-| Define | What must a good answer do, yes or no? |
-| Measure | How many cases pass on each setup? |
-| Gate | Did a case that must pass fail? |
+The steps you follow map onto the six layers.
+
+| Step | Question | Layers it uses |
+|---|---|---|
+| Look | What did the app really answer? | Trace |
+| Name | In which ways does it fail? | Review queue |
+| Define | What must a good answer do, yes or no? | Test set |
+| Measure | How many cases pass on each setup? | Judge, Experiment |
+| Gate | Did a case that must pass fail? | Gate |
 
 ## The test of this workshop
 At the end, one command answers the question with yes or no. A no names the case that failed.

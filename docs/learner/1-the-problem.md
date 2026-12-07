@@ -1,34 +1,28 @@
-# The problem
+# 1. The problem
 
-## A wrong answer that reads well
-A seller asks our analyst app for the number of orders in each month, January to August 2018. The app writes a query, runs it and answers. The answer reads well. But the first month shows as December 2017.
+## 1. Hook & Goal
 
-No error was raised. No alert went off. In a demo, nobody would notice.
+**The problem:** A seller asks our analyst app for the orders in each month, January to August 2018. The app writes a query, runs it and answers. The answer reads well. But the first month should be January 2018, and it shows as December 2017. The seller reads a chart that is off by one month.
 
-## How it got through
-The team wanted a cheaper model. Someone asked it five questions and read five answers. They all looked fine, so the team shipped it.
+No error was raised and no alert went off. In a demo, nobody would notice.
 
-Most teams check an AI change this way. People call it a vibe check. It misses three things.
+**Your goal:** Set up the workshop, then learn the six layers of a test that would have caught this. At the end of the workshop one command says yes or no to a release.
+
+The team wanted a cheaper model. Someone asked it five questions, read five answers and shipped it. People call this a vibe check. It misses three things:
+
 - Five questions rarely include the one that breaks.
 - A wrong answer often reads as well as a right one.
 - Nobody wrote down what a good answer must do, so nobody can say this one fails.
 
-## What it costs you
-- **If you are a PM:** you wrote "answers questions accurately". Is a month shown as the wrong date accurate? The team argues about it. The seller who saw it leaves and files no ticket.
-- **If you are an engineer:** each model or prompt change is a guess. A score of 4.2 out of 5 went down, but it does not say what broke.
+## 2. Picture & Mental Model
 
-## What an eval is
-An **eval** is a test for an AI feature. It has three parts.
+An **eval** is a test for an AI feature. It has three parts:
+
 - **Cases:** real questions your app was asked, with the answers it gave.
-- **A check on each case:** pass or fail. Code checks what code can tell, such as the numbers. An **AI judge**, a model that reads the answer against your rules, checks the rest. It counts only once it agrees with a person.
+- **A check on each case:** pass or fail. Code checks what code can tell. An **AI judge**, a model that reads the answer against your rules, checks the rest. It counts only once it agrees with a person.
 - **Must-pass cases:** the ones that stop a release when they fail.
 
-For a PM, the eval is the spec, written as cases. For an engineer, it is the test suite. How many fails you accept is a choice you make together.
-
-## Today's change
-The team still wants the cheaper model. It costs about 20 times less. We find out if it is safe. The same steps work for any change: a new prompt, a new tool or new data.
-
-## How it works
+For a PM, the eval is the spec, written as cases. For an engineer, it is the test suite.
 
 <!-- canvas -->
 ![Meet the test you will build.](../images/canvas/meet-the-test-you-will-build.svg)
@@ -57,7 +51,6 @@ The team still wants the cheaper model. It costs about 20 times less. We find ou
 
 <!-- /canvas -->
 
-## Six layers, in this order
 The test has six **layers**. A layer is one part of the test with one job. Each layer exists because the one before it cannot do that job alone.
 
 ```mermaid
@@ -65,31 +58,50 @@ flowchart LR
   A[Trace] --> B[Review queue] --> C[Test set] --> D[Judge] --> E[Experiment] --> F[Gate]
 ```
 
-| Layer | What it is | Why we need it | Where to find it |
+| Layer | What it is | Why you need it | Where to find it |
 |---|---|---|---|
-| Trace | The record of one run: the question, the query, the rows, the answer, the time and the cost. | A final answer does not say if the query or the data was wrong. | Langfuse, Tracing |
-| Review queue | A list of runs that wait for a person to mark them pass or fail. | A trace shows what happened. It does not say what good looks like. | Langfuse, Human annotation |
-| Test set | The marked runs, saved as cases you can run again. | A queue is read once. A test set stays and grows. | Langfuse, Datasets |
-| Judge | A model that reads each answer against your rules. | People cannot reread 21 answers after every change. | Langfuse, Evaluators |
-| Experiment | One run of every case on one setup, with a score for each. | A fix for one case can break another. Two runs side by side show it. | Langfuse, Datasets, Experiments |
-| Gate | One command that says yes or no. | A chart does not stop a release. A command can. | Your terminal |
+| Trace | The record of one run: question, query, rows, answer, time and cost | A final answer does not say if the query or the data was wrong | Langfuse, Tracing |
+| Review queue | Runs that wait for a person to mark them pass or fail | A trace shows what happened, not what good looks like | Langfuse, Human annotation |
+| Test set | The marked runs, saved as cases you can run again | A queue is read once. A test set stays and grows | Langfuse, Datasets |
+| Judge | A model that reads each answer against your rules | People cannot reread 21 answers after every change | Langfuse, Evaluators |
+| Experiment | One run of every case on one setup, with a score for each | A fix for one case can break another | Langfuse, Datasets, Experiments |
+| Gate | One command that says yes or no | A chart does not stop a release. A command can | Your terminal |
 
-For example, the month question starts as a trace. A person marks it as a fail and names the fault. It joins the test set.
+For example, the month question starts as a trace. A person marks it as a fail and names the fault. It joins the test set. Then the judge learns to catch it, an experiment shows the cheaper setup fails it, and the gate says no.
 
-Then the judge learns to catch it. An experiment shows the cheaper setup fails it. The gate says no.
+## 3. Hands-On Steps
 
-## The five steps
-The steps you follow map onto the six layers.
+### Step 1: Install and set up
 
-| Step | Question | Layers it uses |
-|---|---|---|
-| Look | What did the app really answer? | Trace |
-| Name | In which ways does it fail? | Review queue |
-| Define | What must a good answer do, yes or no? | Test set |
-| Measure | How many cases pass on each setup? | Judge, Experiment |
-| Gate | Did a case that must pass fail? | Gate |
+Run these from the repo folder, as in the [README](../../README.md):
 
-## The test of this workshop
-At the end, one command answers the question with yes or no. A no names the case that failed.
+```bash
+bun run setup
+```
 
-Next: [Look inside one run](2-look-inside-one-run.md)
+**Expect:** the first time, it writes the settings file and stops. Put your key in it as `ANTHROPIC_API_KEY`, then run the command again. The second run starts Langfuse and ends without an error.
+
+**Fix if stuck:** If it cannot reach Docker, start Docker Desktop and run `bun run setup` again.
+
+### Step 2: Check the code
+
+```bash
+bun run check
+```
+
+**Expect:** the line `All checks passed.`
+
+**Fix if stuck:** If a check fails, read the first failing line. It names the file. Fix that one and run it again.
+
+## 4. Code Pointer
+
+- `README.md` lists every command in the order you run it.
+- `13-marketplace-analyst/agent/` holds the analyst app and its tests.
+
+## 5. Self-Check
+
+**Question:** Why did the team's five-answer check let the December 2017 month through?
+
+**Answer:** Five questions rarely include the one that breaks, and the wrong answer read as well as a right one. Nobody had written down what a good answer must do.
+
+**Next:** [2. Write and read a trace](2-look-inside-one-run.md)

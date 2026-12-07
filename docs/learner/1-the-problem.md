@@ -33,15 +33,28 @@ The team still wants the cheaper model. It costs about 20 times less. We find ou
 <!-- canvas -->
 ![Meet the test you will build.](../images/canvas/meet-the-test-you-will-build.svg)
 
+> **Shows:** the whole test we build today. We swap in the cheaper model. A quick look says it is fine. Then the release test says yes or no.
+
 ![See the five problems every test must solve.](../images/canvas/see-the-five-problems-every-test-must-solve.svg)
+
+> **Shows:** five problems every test must solve, each matched to one step.
 
 ![See how a team checks a change today.](../images/canvas/see-how-a-team-checks-a-change-today.svg)
 
+> **Shows:** a team that wants a cheaper model. One person reads five answers. Later, a wrong answer reaches users.
+
 ![Look inside the release test.](../images/canvas/look-inside-the-release-test.svg)
+
+> **Shows:** what one run of the release test checks.
 
 ![Follow the six layers from log to release.](../images/canvas/follow-the-six-layers-from-log-to-release.svg)
 
+> **Shows:** the six layers in order, from the saved run to the release gate.
+
 ![Make the test safe to trust.](../images/canvas/make-the-test-safe-to-trust.svg)
+
+> **Shows:** what makes the test safe to trust.
+
 <!-- /canvas -->
 
 ## Six layers, in this order

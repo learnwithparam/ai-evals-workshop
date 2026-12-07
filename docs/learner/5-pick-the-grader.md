@@ -11,6 +11,9 @@ For example, a few lines of code can check that a total is exact. A judge can on
 
 <!-- canvas -->
 ![Pick the grader for each risk.](../images/canvas/pick-the-grader-for-each-risk.svg)
+
+> **Shows:** how to pick a grader for each risk. If code can tell, use a code check. If a secret could leak, use code and a fake secret. Only a question about tone goes to a judge.
+
 <!-- /canvas -->
 
 ## The cost for each reader

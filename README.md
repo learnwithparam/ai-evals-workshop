@@ -225,6 +225,8 @@ Expect: the run stops and asks for a manager. The Traces view shows each step an
 
 ![The Evals tab with five saved cases.](docs/images/adk-eval-cases.png)
 
+> **Shows:** the ADK Evals tab with five saved expense cases.
+
 17. Run the saved cases on today's setup. Stop `adk web` first.
 
 ```bash
@@ -275,6 +277,8 @@ Every call the apps make goes through the Langfuse AI gateway. `MODEL_PROVIDER=a
 
 <!-- canvas -->
 ![Stop a bad change with a gate.](docs/images/canvas/stop-a-bad-change-with-a-gate.svg)
+
+> **Shows:** one must-pass case that fails stops the release.
 <!-- /canvas -->
 
 A test that runs before each change. A case that must pass and fails means no.

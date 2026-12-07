@@ -4,6 +4,9 @@
 
 <!-- canvas -->
 ![Use the same five steps on your app.](../images/canvas/use-the-same-five-steps-on-your-app.svg)
+
+> **Shows:** the same five steps on your own app. 20 real runs become pass or fail marks, then test cases. Then you add checks, a gate before each change, and live runs that add new faults.
+
 <!-- /canvas -->
 
 1. Read real runs before you score anything.

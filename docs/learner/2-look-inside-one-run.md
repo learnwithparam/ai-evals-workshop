@@ -28,9 +28,14 @@ The expense agent needs none of this. ADK records each run on its own.
 
 <!-- canvas -->
 ![Save every run as a trace.](../images/canvas/save-every-run-as-a-trace.svg)
+
+> **Shows:** the tracing code. It records and names each step. It also shows the list of runs, with the slow ones first.
+
 <!-- /canvas -->
 
 ![One trace of the analyst in Langfuse. The tree on the left lists each step. The right side shows a month chart answer with the wrong January date.](../images/langfuse-trace.png)
+
+> **Shows:** one trace of the monthly orders question. You can see the question, the query and the answer.
 
 Read it in this order.
 
@@ -45,11 +50,15 @@ Open Tracing in Langfuse. Filter the name to `analyst-question`. Each row is one
 
 ![The Tracing list in Langfuse, one row for each question with its answer and time.](../images/langfuse-traces.png)
 
+> **Shows:** the Tracing list. Each row is one run of the app.
+
 Press the `Latency (s)` heading to put the slow ones first. Open a row to see its tokens, cost and the judge's verdict.
 
 ## The same idea in ADK
 `adk web` shows the same record beside the chat.
 
 ![The ADK web trace view of one expense run, with each node and its time.](../images/adk-trace.png)
+
+> **Shows:** the ADK trace of one expense run, with each step and how long it took.
 
 Next: [The marketplace analyst](3-marketplace-analyst.md)

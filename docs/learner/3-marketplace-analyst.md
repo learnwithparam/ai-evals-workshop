@@ -7,31 +7,60 @@ Steps 4 to 14 of the [README](../../README.md). You decide what a good answer is
 <!-- canvas -->
 ![Follow one month question from trace to gate.](../images/canvas/follow-one-month-question-from-trace-to-gate.svg)
 
+> **Shows:** one month question from start to end. It is saved as a Langfuse trace and you mark it as a fail. It is kept as a test case. Code checks and a judge test it. The release gate then says no to the cheaper setup.
+
 ![Meet the marketplace analyst as our first app.](../images/canvas/meet-the-marketplace-analyst-as-our-first-app.svg)
+
+> **Shows:** the steps of the app. A safety check runs, then the SQL agent writes a query. The answer writer replies, and code sets the order.
 
 ![See how a quick look misses a fault.](../images/canvas/see-how-a-quick-look-misses-a-fault.svg)
 
+> **Shows:** the team switches to the cheaper setup through the gateway. One person reads five answers. A month label shows January as December 2017.
+
 ![Set the three labels before anyone marks.](../images/canvas/set-the-three-labels-before-anyone-marks.svg)
+
+> **Shows:** how the labels are made. The setup command makes them. A person then adds a pass or fail, a must pass flag and a failure name. One prompt rule fixes the biggest group of failures.
 
 ![Name each failure from real runs.](../images/canvas/name-each-failure-from-real-runs.svg)
 
+> **Shows:** 18 saved answers from the cheaper setup. A helpfulness score of 4 out of 5 names no fault. So you read each answer instead. Three kinds of failure appear: an unreadable month label, a changed meaning and a confusing reply.
+
 ![Turn marks into a test set.](../images/canvas/turn-marks-into-a-test-set.svg)
+
+> **Shows:** 18 marked answers and three safety questions. They are saved into one test set in Langfuse. A person sets the must pass flag.
 
 ![Check with code before a judge.](../images/canvas/check-with-code-before-a-judge.svg)
 
+> **Shows:** why code comes before a judge. A judge for everything is slow and costs money. Code checks give the same result every time. There is a route check, a row check against a true query and a chart check.
+
 ![Trust a judge after it agrees.](../images/canvas/trust-a-judge-after-it-agrees.svg)
+
+> **Shows:** how you check the judge. Your marks on 18 answers and three judge rules go into a Langfuse evaluator. The first judge differs from you on 2 of 18. One clearer rule makes it agree on 17 of 18.
 
 ![Keep the judge apart from the gate.](../images/canvas/keep-the-judge-apart-from-the-gate.svg)
 
+> **Shows:** the gate reads three things. The judge verdict is one. Code checks and must pass flags are the other two.
+
 ![Stop a bad change with a gate.](../images/canvas/stop-a-bad-change-with-a-gate.svg)
+
+> **Shows:** the 21 test cases run on the cheaper setup in a Langfuse experiment. The pass share looks close to good. But the gate checks each must pass case.
 
 ![Fix one fault then run the test again.](../images/canvas/fix-one-fault-then-run-the-test-again.svg)
 
+> **Shows:** a person reads the failed run. Two prompt lines put the month rule back. The same 21 cases run once more. A new real fault becomes a new case.
+
 ![Watch live answers after a release.](../images/canvas/watch-live-answers-after-a-release.svg)
+
+> **Shows:** a seller asks a question and the live analyst answers on the cheaper setup. A wrong live answer raises no error. The AI judge scores it. A failed live answer adds one more case to the test set.
 
 ![Pick the live answers the judge reads.](../images/canvas/pick-the-live-answers-the-judge-reads.svg)
 
+> **Shows:** which live answers the judge reads. A filter picks the runs that ran a query. A sample size sets how many answers the judge reads. Variables fill the rules from the trace.
+
 ![Look at the release test that runs today.](../images/canvas/look-at-the-release-test-that-runs-today.svg)
+
+> **Shows:** the test as it runs today. It has traces, marked answers and a test set of 22 cases. A trusted judge and a gate block the cheaper setup.
+
 <!-- /canvas -->
 
 ## Look
@@ -39,10 +68,14 @@ Steps 4 to 14 of the [README](../../README.md). You decide what a good answer is
 
 ![The review queue in Langfuse with its answers waiting to be read.](../images/langfuse-queue.png)
 
+> **Shows:** the queue in Human annotation, with its answers waiting.
+
 ## Name and define
 Press `Process queue` and read one answer at a time.
 
 ![One answer in the queue, a month chart with wrong dates, beside the pass or fail, must pass and way it failed fields.](../images/langfuse-mark.png)
+
+> **Shows:** one answer next to the fields for pass or fail, must pass and the way it failed.
 
 - Pass or fail. No scale from 1 to 5.
 - One line on why, in your own words.
@@ -74,10 +107,14 @@ For example, say most fails share the name `unreadable label`. Then one new prom
 
 ![The test set in Langfuse with the input, expected output and must pass flag of each case.](../images/langfuse-dataset.png)
 
+> **Shows:** the test set in Langfuse. Each case has an input, an expected output and a must pass flag.
+
 ## The AI judge
 The judge is a Langfuse evaluator named `analyst-judge`. It reads each answer that ran a query, and saves a true or false score with one line on why. Its three rules are in [judge.md](../../13-marketplace-analyst/agent/evals/judge.md).
 
 ![The Evaluators page in Langfuse with analyst-judge marked healthy.](../images/langfuse-evaluator.png)
+
+> **Shows:** the Evaluators page in Langfuse, with analyst-judge marked healthy.
 
 - One yes or no for all three rules. No scale.
 - `bun run judge` compares its verdicts with your marks.
@@ -88,6 +125,8 @@ The judge is a Langfuse evaluator named `analyst-judge`. It reads each answer th
 `bun run gate` runs the test set as a Langfuse experiment. Code checks and the judge score each answer. The gate then looks only at the cases that must pass.
 
 ![Two experiment runs side by side in Langfuse, each case with its code check and judge verdict.](../images/langfuse-compare.png)
+
+> **Shows:** two runs side by side. Each case has a code check and a judge verdict.
 
 - Our cheaper setup passed 17 of 21. Two failed cases must pass, so the answer was **no**.
 - Today's setup passed 20 of 21, and the failed case did not have to pass, so the answer was **yes**.
@@ -127,6 +166,8 @@ We started the app on the cheaper setup, as if it had shipped, and asked for the
 
 ![The Scores page in Langfuse filtered to analyst-judge, one row per answer with true or false and why.](../images/langfuse-scores.png)
 
+> **Shows:** the Scores list. Each row is one verdict.
+
 ### How the live judge picks answers
 The live judge is a rule that runs in the background. It never slows down the person who asked. It has three settings. You see them in Langfuse under Evaluators.
 
@@ -138,12 +179,18 @@ Under Scores, then Analytics, pick `analyst-judge`. You see pass and fail over t
 
 ![The Analytics tab with the count of true and false verdicts over time.](../images/langfuse-trend.png)
 
+> **Shows:** the Analytics tab, with true and false verdicts counted over time.
+
 ## Add the failure to the test set
 Open the failed trace, press `Add to`, then Dataset, then `analyst-gold`. Clear Expected output first. The form fills it with the wrong answer.
 
 ![The Add item to datasets form, with the question as input and an empty expected output.](../images/langfuse-add.png)
 
+> **Shows:** the Add item to datasets form.
+
 ![The items of analyst-gold, the question added from the app at the top.](../images/langfuse-added.png)
+
+> **Shows:** the items of `analyst-gold`, with the new question at the top.
 
 Run the gate again. The cheaper setup failed this case with the others, 16 of 22. Today's setup passed 22 of 22. Your test set now holds a question that came from real use.
 
@@ -151,6 +198,8 @@ Run the gate again. The cheaper setup failed this case with the others, 16 of 22
 Restart the app on the setup that passed and ask again. Each trace carries its setup as a tag, so you can tell the two apart. Our new answer showed months as `2018-01`, and the judge said **True**.
 
 ![The new trace, tagged with today's model and prompts, with a true verdict from the judge.](../images/langfuse-deploy.png)
+
+> **Shows:** the new trace, tagged with today's setup, with a True verdict.
 
 Then you are back at the start: watch, add what fails, run the gate.
 

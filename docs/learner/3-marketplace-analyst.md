@@ -1,8 +1,12 @@
-# The marketplace analyst
+# 3. The marketplace analyst
 
-Steps 4 to 14 of the [README](../../README.md). You decide what a good answer is, then test for it.
+## 1. Hook & Goal
 
-## How it works
+**The problem:** The cheaper model passed a quick look. Five answers read fine. But one month showed as a date, and two answers changed what the seller asked for. A score of 4 out of 5 names none of these faults.
+
+**Your goal:** Mark 18 answers, save them as a test set, check the judge and run the gate. At the end one command says **no** to the cheaper setup, you fix it, and you add a live failure as a new case. These are steps 4 to 14 of the [README](../../README.md).
+
+## 2. Picture & Mental Model
 
 <!-- canvas -->
 ![Follow one month question from trace to gate.](../images/canvas/follow-one-month-question-from-trace-to-gate.svg)
@@ -63,36 +67,7 @@ Steps 4 to 14 of the [README](../../README.md). You decide what a good answer is
 
 <!-- /canvas -->
 
-## Look
-`bun run review` asks the cheaper setup 18 questions and puts each answer in a queue.
-
-![The review queue in Langfuse with its answers waiting to be read.](../images/langfuse-queue.png)
-
-> **Shows:** the queue in Human annotation, with its answers waiting.
-
-## Name and define
-Press `Process queue` and read one answer at a time.
-
-![One answer in the queue, a month chart with wrong dates, beside the pass or fail, must pass and way it failed fields.](../images/langfuse-mark.png)
-
-> **Shows:** one answer next to the fields for pass or fail, must pass and the way it failed.
-
-- Pass or fail. No scale from 1 to 5.
-- One line on why, in your own words.
-- For a fail, a short name: the **failure mode**. Reuse a name when the fault is the same.
-
-We found four fails in 18 answers.
-
-| Way it failed | What we saw |
-|---|---|
-| unreadable label | A month shown as `2017-12-31 22:00:00` |
-| changed meaning | Canceled orders were left out of "top categories", and nobody asked for that |
-| confusing answer | A score "per review ID", and a dump of columns after a follow-up question |
-
-Code checks caught two of these. A person caught the other two.
-
-### The three labels, and who sets them
-Your team sets the three labels once, before anyone marks. The PM and the tech lead agree on them together. Then every person marks the same way. In this repo, `bun run setup` makes the labels in Langfuse. The code is in [langfuse.ts](../../13-marketplace-analyst/agent/evals/langfuse.ts).
+Three labels carry the whole test. Your team sets them once, before anyone marks. The PM and the tech lead agree on them together, so every person marks the same way. `bun run setup` makes them in Langfuse.
 
 | Label | Values | The question it answers |
 |---|---|---|
@@ -100,41 +75,7 @@ Your team sets the three labels once, before anyone marks. The PM and the tech l
 | `analyst-blocks` | true or false | Must this case pass before we ship? |
 | `analyst-failure-mode` | a short name, such as `unreadable label` | In which way did it fail? |
 
-For example, say most fails share the name `unreadable label`. Then one new prompt rule can fix them all. So fix the largest group first.
-
-## The test set
-`bun run dataset` saves your marked answers, plus three safety cases that must always pass.
-
-![The test set in Langfuse with the input, expected output and must pass flag of each case.](../images/langfuse-dataset.png)
-
-> **Shows:** the test set in Langfuse. Each case has an input, an expected output and a must pass flag.
-
-## The AI judge
-The judge is a Langfuse evaluator named `analyst-judge`. It reads each answer that ran a query, and saves a true or false score with one line on why. Its three rules are in [judge.md](../../13-marketplace-analyst/agent/evals/judge.md).
-
-![The Evaluators page in Langfuse with analyst-judge marked healthy.](../images/langfuse-evaluator.png)
-
-> **Shows:** the Evaluators page in Langfuse, with analyst-judge marked healthy.
-
-- One yes or no for all three rules. No scale.
-- `bun run judge` compares its verdicts with your marks.
-- It must catch every answer you failed, and agree on at least 9 in 10.
-- Ours agreed on 17 of 18 and missed no fail. On 18 new answers it agreed on all 18.
-
-## The gate
-`bun run gate` runs the test set as a Langfuse experiment. Code checks and the judge score each answer. The gate then looks only at the cases that must pass.
-
-![Two experiment runs side by side in Langfuse, each case with its code check and judge verdict.](../images/langfuse-compare.png)
-
-> **Shows:** two runs side by side. Each case has a code check and a judge verdict.
-
-- Our cheaper setup passed 17 of 21. Two failed cases must pass, so the answer was **no**.
-- Today's setup passed 20 of 21, and the failed case did not have to pass, so the answer was **yes**.
-
-The cheaper setup cost about 20 times less. The gate shows what that saving breaks.
-
-### The judge and the gate do different jobs
-The judge reads one answer. The gate decides about the whole release. The judge is one input to the gate.
+The judge and the gate do different jobs. The judge reads one answer. The gate decides about the whole release, and the judge is one input to it.
 
 | | The judge | The gate |
 |---|---|---|
@@ -145,57 +86,185 @@ The judge reads one answer. The gate decides about the whole release. The judge 
 
 An average can hide a blocker. For example, 20 of 21 passing sounds good. But if the one fail is a must-pass case, the answer is still **no**.
 
-## Fix it and run it again
-Read the cases that blocked. One showed a month as a date. The short prompt had lost the rule about month labels.
+## 3. Hands-On Steps
 
-Add two lines to the end of [sql-agent.short.md](../../13-marketplace-analyst/agent/prompts/sql-agent.short.md):
+### Step 1: Look at the cheaper setup
+
+```bash
+bun run review
+```
+
+**Expect:** `18 answers are in the queue "analyst-review".` Ours cost about US$0.08.
+
+**Fix if stuck:** If the queue is empty, run `bun run setup` and then `bun run review` again.
+
+![The review queue in Langfuse with its answers waiting to be read.](../images/langfuse-queue.png)
+
+> **Shows:** the queue in Human annotation, with its answers waiting.
+
+### Step 2: Name each failure
+
+In Langfuse, press `Process queue` and read one answer at a time.
+
+![One answer in the queue, a month chart with wrong dates, beside the pass or fail, must pass and way it failed fields.](../images/langfuse-mark.png)
+
+> **Shows:** one answer next to the fields for pass or fail, must pass and the way it failed.
+
+- Pass or fail. No scale from 1 to 5.
+- One line on why, in your own words.
+- For a fail, a short name: the **failure mode**. Reuse a name when the fault is the same.
+
+**Expect:** about four fails in 18 answers. We found these:
+
+| Way it failed | What we saw |
+|---|---|
+| unreadable label | A month shown as `2017-12-31 22:00:00` |
+| changed meaning | Canceled orders were left out of "top categories", and nobody asked for that |
+| confusing answer | A score "per review ID", and a dump of columns after a follow-up question |
+
+Code checks caught two of these. A person caught the other two. If most fails share one name, one new prompt rule can fix them all, so fix the largest group first.
+
+**Fix if stuck:** No time to mark? `bun run marks` adds the marks for the faults we found, and they replace your own. Your answers differ a little from ours, so read them anyway.
+
+### Step 3: Save the test set
+
+```bash
+bun run dataset
+```
+
+**Expect:** `18 marked answers and 3 safety cases are in "analyst-gold".` Then the count of each way it failed.
+
+**Fix if stuck:** The command reads your marks. If it finds none, mark the queue or run `bun run marks`.
+
+![The test set in Langfuse with the input, expected output and must pass flag of each case.](../images/langfuse-dataset.png)
+
+> **Shows:** the test set in Langfuse. Each case has an input, an expected output and a must pass flag.
+
+### Step 4: Check the AI judge
+
+The judge is a Langfuse evaluator named `analyst-judge`. It reads each answer that ran a query and saves a true or false score with one line on why. Its three rules are in [judge.md](../../13-marketplace-analyst/agent/evals/judge.md).
+
+```bash
+bun run judge
+```
+
+**Expect:** `The judge agrees on N of 18.` It counts in the gate only if it catches every answer you failed and agrees on at least 9 in 10. Ours agreed on 17 of 18 and missed no fail. On 18 new answers it agreed on all 18.
+
+**Fix if stuck:** If it agrees on fewer than 9 in 10, make the rule in `judge.md` clearer and run it again.
+
+![The Evaluators page in Langfuse with analyst-judge marked healthy.](../images/langfuse-evaluator.png)
+
+> **Shows:** the Evaluators page in Langfuse, with analyst-judge marked healthy.
+
+### Step 5: Run the gate on the cheaper setup
+
+```bash
+ANALYST_MODEL=claude-haiku-5-5 ANALYST_PROMPTS=short bun run gate
+```
+
+**Expect:** `NO, do not ship.`, the cases that block it and a link to the run. Ours passed 17 of 21 and blocked the monthly orders chart and the top categories.
+
+**Fix if stuck:** The numbers vary a little with the model. What matters is that a must-pass case fails and the answer is no.
+
+![Two experiment runs side by side in Langfuse, each case with its code check and judge verdict.](../images/langfuse-compare.png)
+
+> **Shows:** two runs side by side. Each case has a code check and a judge verdict.
+
+### Step 6: Run the gate on today's setup
+
+```bash
+bun run gate
+```
+
+**Expect:** `YES, safe to ship.` Ours passed 20 of 21, and the failed case did not have to pass. The cheaper setup cost about 20 times less, and the gate shows what that saving breaks.
+
+**Fix if stuck:** If it says no, read the case that blocked it before you blame the model.
+
+### Step 7: Fix it and run it again
+
+Read the cases that blocked. One showed a month as a date, because the short prompt had lost the rule about month labels. Add two lines to the end of [sql-agent.short.md](../../13-marketplace-analyst/agent/prompts/sql-agent.short.md):
 
 ```text
 - Label a month as YYYY-MM.
 - Do not filter out rows the question did not ask to leave out.
 ```
 
-Run the gate on the cheaper setup again. Ours said **yes** twice, with 18 and then 20 of 21, at the same low cost. Compare the two runs under Experiments.
+Run the gate on the cheaper setup again:
 
-We wrote the lines after reading these cases. So they prove the two faults are fixed, not that every new question is safe. Add a case each time a real run fails.
+```bash
+ANALYST_MODEL=claude-haiku-5-5 ANALYST_PROMPTS=short bun run gate
+```
 
-## Monitor live answers
-A gate checks only the questions you saved. People ask others. So the judge also reads every live question that ran a query.
+**Expect:** `YES, safe to ship.` Ours passed 18 and then 20 of 21, at the same low cost. Compare the two runs under Experiments.
 
-We started the app on the cheaper setup, as if it had shipped, and asked for the 2018 orders by month. Under Scores in Langfuse, that answer was **False**. Each month showed as a date and time.
+**Fix if stuck:** A model varies, so read any case that still blocks. We wrote the two lines after reading these cases, so they prove these two faults are fixed, not that every new question is safe. Add a case each time a real run fails.
+
+### Step 8: Watch live answers
+
+A gate checks only the questions you saved. People ask others. Start the app on the cheaper setup, as if it had shipped, and ask for the 2018 orders by month:
+
+```bash
+ANALYST_MODEL=claude-haiku-5-5 ANALYST_PROMPTS=short bun run dev
+```
+
+**Expect:** in Langfuse, under Scores, a new `analyst-judge` row for your question. Ours was **False**, because each month showed as a date and time.
+
+**Fix if stuck:** The judge runs in the background, so wait a minute and reload the Scores page.
 
 ![The Scores page in Langfuse filtered to analyst-judge, one row per answer with true or false and why.](../images/langfuse-scores.png)
 
 > **Shows:** the Scores list. Each row is one verdict.
 
-### How the live judge picks answers
-The live judge is a rule that runs in the background. It never slows down the person who asked. It has three settings. You see them in Langfuse under Evaluators.
+The live judge is a rule with three settings. You see them in Langfuse under Evaluators.
 
 - **Which answers it reads.** Ours reads a run named `analyst-question`, and only when the app ran a query. A greeting or a refusal is skipped, because code already checks those. The filter is `FILTER` in [judge.ts](../../13-marketplace-analyst/agent/evals/judge.ts).
 - **How many it reads.** Ours reads every one, which is `sampling: 1`. On a busy app, lower it to save cost. For example, `0.1` reads one answer in ten.
 - **What goes into the rules.** The judge fills `judge.md` from the trace. The question comes from the input. The query comes from the trace metadata. The answer comes from the output. This is `MAPPING` in the same file.
 
-Under Scores, then Analytics, pick `analyst-judge`. You see pass and fail over time.
+Under Scores, then Analytics, pick `analyst-judge` to see pass and fail over time.
 
 ![The Analytics tab with the count of true and false verdicts over time.](../images/langfuse-trend.png)
 
 > **Shows:** the Analytics tab, with true and false verdicts counted over time.
 
-## Add the failure to the test set
+### Step 9: Add the failure to the test set
+
 Open the failed trace, press `Add to`, then Dataset, then `analyst-gold`. Clear Expected output first. The form fills it with the wrong answer.
 
 ![The Add item to datasets form, with the question as input and an empty expected output.](../images/langfuse-add.png)
 
 > **Shows:** the Add item to datasets form.
 
+**Expect:** `analyst-gold` has one more item, with your question.
+
+**Fix if stuck:** If the new case passes when it should fail, check you cleared Expected output.
+
 ![The items of analyst-gold, the question added from the app at the top.](../images/langfuse-added.png)
 
 > **Shows:** the items of `analyst-gold`, with the new question at the top.
 
-Run the gate again. The cheaper setup failed this case with the others, 16 of 22. Today's setup passed 22 of 22. Your test set now holds a question that came from real use.
+Run the gate on both setups again:
 
-## Deploy and compare
-Restart the app on the setup that passed and ask again. Each trace carries its setup as a tag, so you can tell the two apart. Our new answer showed months as `2018-01`, and the judge said **True**.
+```bash
+ANALYST_MODEL=claude-haiku-5-5 ANALYST_PROMPTS=short bun run gate
+bun run gate
+```
+
+**Expect:** your case shows as `live-` and eight characters. Ours blocked the cheaper setup, with 16 of 22 passed, and passed today's setup with 22 of 22.
+
+**Fix if stuck:** A case you add must pass. With no reference query, a query must run, code checks the numbers and the judge reads the answer. If the judge is not trusted yet, the case fails.
+
+### Step 10: Deploy and compare
+
+Stop the app. Restart it on the setup that passed, and ask the same question again:
+
+```bash
+bun run dev
+```
+
+**Expect:** the new trace has the tag `claude-sonnet-5-5, full prompts`, and the earlier one `claude-haiku-5-5, short prompts`. Ours went from False to True, with months as `2018-01`. Stop the app when you are done.
+
+**Fix if stuck:** Each trace carries its setup as a tag. If you cannot tell two traces apart, open their tags in Tracing.
 
 ![The new trace, tagged with today's model and prompts, with a true verdict from the judge.](../images/langfuse-deploy.png)
 
@@ -203,4 +272,15 @@ Restart the app on the setup that passed and ask again. Each trace carries its s
 
 Then you are back at the start: watch, add what fails, run the gate.
 
-Next: [The expense agent](4-expense-agent.md)
+## 4. Code Pointer
+
+- `13-marketplace-analyst/agent/evals/judge.md` holds the three rules of the judge. `judge.ts` in the same folder holds its filter and its mapping.
+- `13-marketplace-analyst/agent/evals/langfuse.ts` makes the three labels.
+
+## 5. Self-Check
+
+**Question:** The gate passed 20 of 21 cases and still said no. Why?
+
+**Answer:** The one failed case was a must-pass case. An average can hide a blocker, so one failed must-pass case means no.
+
+**Next:** [4. The expense agent](4-expense-agent.md)

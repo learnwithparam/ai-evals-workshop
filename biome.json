@@ -16,7 +16,8 @@
       "!**/*.md",
       "!docs/images",
       "!scripts/learner-clarity.mjs",
-      "!scripts/plain-english.mjs"
+      "!scripts/plain-english.mjs",
+      "!.easy-english.json"
     ]
   },
   "formatter": {

@@ -2,52 +2,63 @@
 
 ## 1. Hook & Goal
 
-**The problem:** A seller asks our analyst app for the orders in each month, January to August 2018. The app writes a query, runs it and answers. The answer reads well. But the first month should be January 2018, and it shows as December 2017. The seller reads a chart that is off by one month.
+**The problem:** A seller asks our app for the orders in each month, January to August 2018. The app asks the data a question, runs it and answers. The answer reads well. But the first month should be January 2018, and it shows as December 2017. The seller reads a chart that is off by one month.
 
-No error was raised and no alert went off. In a demo, nobody would notice.
+The app showed no error and sent no warning. In a demo, nobody would notice.
 
-**Your goal:** Set up the workshop, then learn the six layers of a test that would have caught this. At the end of the workshop one command says yes or no to a release.
+**Your goal:** Set up the workshop. Then learn the six layers of a test that catches this mistake. At the end of the workshop one command says yes or no to a release.
 
-The team wanted a cheaper model. Someone asked it five questions, read five answers and shipped it. People call this a vibe check. It misses three things:
+The team wanted a cheaper model. One person asked it five questions and read five answers. Then that person released it. This is a quick test by feel. It misses three things:
 
 - Five questions rarely include the one that breaks.
 - A wrong answer often reads as well as a right one.
 - Nobody wrote down what a good answer must do, so nobody can say this one fails.
 
+### New words
+
+- **Trace.** A trace is the record of one run. It lists each step, such as the question, the data and the answer.
+- **Query.** A query is a question that the app asks the data.
+- **Layer.** A layer is one part of the test with one job.
+- **Review queue.** The review queue is a list of runs that wait for a person to mark each one pass or fail.
+- **Test set.** The test set is the list of marked runs that you save and run again.
+- **Experiment.** An experiment runs every case on one setup and gives each case a score.
+- **Gate.** The gate is one command that says yes or no to a release.
+- **Langfuse.** Langfuse is the tool that shows these records on a web page.
+
 ## 2. Picture & Mental Model
 
-An **eval** is a test for an AI feature. It has three parts:
+A test for an AI feature has three parts. The test checks how good the answers are.
 
-- **Cases:** real questions your app was asked, with the answers it gave.
-- **A check on each case:** pass or fail. Code checks what code can tell. An **AI judge**, a model that reads the answer against your rules, checks the rest. It counts only once it agrees with a person.
-- **Must-pass cases:** the ones that stop a release when they fail.
+- **Cases:** Each case holds a real question that people asked your app, and the answer it gave.
+- **A check on each case:** pass or fail. Code checks what code can tell. A **judge** checks the rest. A judge is a model that reads the answer against your rules. It counts only once it agrees with a person.
+- **Must-pass cases:** Some cases stop a release when they fail.
 
-For a PM, the eval is the spec, written as cases. For an engineer, it is the test suite.
+For the person who decides what the app should do, the test is the rulebook, written as cases. For an engineer, it is a set of tests.
 
 <!-- canvas -->
 ![Meet the test you will build.](../images/canvas/meet-the-test-you-will-build.svg)
 
-> **Shows:** the whole test we build today. We swap in the cheaper model. A quick look says it is fine. Then the release test says yes or no.
+> **Shows:** We build the whole test today. We swap in the cheaper model. We look at it fast. It looks fine. Then the release test says yes or no.
 
 ![See the five problems every test must solve.](../images/canvas/see-the-five-problems-every-test-must-solve.svg)
 
-> **Shows:** five problems every test must solve, each matched to one step.
+> **Shows:** Every test must solve five problems. Each one matches a step.
 
 ![See how a team checks a change today.](../images/canvas/see-how-a-team-checks-a-change-today.svg)
 
-> **Shows:** a team that wants a cheaper model. One person reads five answers. Later, a wrong answer reaches users.
+> **Shows:** A team wants a cheaper model. One person reads five answers. Later, a wrong answer reaches users.
 
 ![Look inside the release test.](../images/canvas/look-inside-the-release-test.svg)
 
-> **Shows:** what one run of the release test checks.
+> **Shows:** This is what one run of the release test checks.
 
 ![Follow the six layers from log to release.](../images/canvas/follow-the-six-layers-from-log-to-release.svg)
 
-> **Shows:** the six layers in order, from the saved run to the release gate.
+> **Shows:** We check six layers in order, from the saved run to the release gate.
 
 ![Make the test safe to trust.](../images/canvas/make-the-test-safe-to-trust.svg)
 
-> **Shows:** what makes the test safe to trust.
+> **Shows:** This is what makes the test safe to trust.
 
 <!-- /canvas -->
 
@@ -67,7 +78,9 @@ flowchart LR
 | Experiment | One run of every case on one setup, with a score for each | A fix for one case can break another | Langfuse, Datasets, Experiments |
 | Gate | One command that says yes or no | A chart does not stop a release. A command can | Your terminal |
 
-For example, the month question starts as a trace. A person marks it as a fail and names the fault. It joins the test set. Then the judge learns to catch it, an experiment shows the cheaper setup fails it, and the gate says no.
+Take the question about the month. It starts as a trace. A person marks it as a fail and names the fault. It joins the test set.
+
+Then the judge learns to catch it. An experiment shows that the cheaper setup fails it. Then the gate says no.
 
 ## 3. Hands-On Steps
 
@@ -81,7 +94,7 @@ bun run setup
 
 **Expect:** the first time, it writes the settings file and stops. Put your key in it as `ANTHROPIC_API_KEY`, then run the command again. The second run starts Langfuse and ends without an error.
 
-**Fix if stuck:** If it cannot reach Docker, start Docker Desktop and run `bun run setup` again.
+**Fix if stuck:** If setup cannot connect to Docker, start Docker Desktop and run `bun run setup` again.
 
 ### Step 2: Check the code
 
@@ -96,12 +109,12 @@ bun run check
 ## 4. Code Pointer
 
 - `README.md` lists every command in the order you run it.
-- `13-marketplace-analyst/agent/` holds the analyst app and its tests.
+- `13-marketplace-analyst/agent/` holds the code of the app and its tests.
 
 ## 5. Self-Check
 
-**Question:** Why did the team's five-answer check let the December 2017 month through?
+**Question:** Why did the team's check with five answers miss the December 2017 mistake?
 
-**Answer:** Five questions rarely include the one that breaks, and the wrong answer read as well as a right one. Nobody had written down what a good answer must do.
+**Answer:** Five questions rarely include the one that breaks. The wrong answer also looked as good as a right one. Nobody had written down what a good answer must do.
 
 **Next:** [2. Write and read a trace](2-look-inside-one-run.md)

@@ -179,7 +179,7 @@ bun run judge
 
 **Expect:** `The judge agrees on N of 18.` It counts in the gate only if it catches every answer you failed and agrees on at least 9 in 10. Ours agreed on 17 of 18 and missed no fail. On 18 new answers it agreed on all 18.
 
-**Fix if stuck:** If it gives the same score as a person in fewer than 9 out of 10 cases, make the rule in `judge.md` clearer. Then run it again.
+**Fix if stuck:** If the judge matches your marks on fewer than 9 of 10 answers, make the rule in `judge.md` clearer. Then run it again.
 
 ![The Evaluators page in Langfuse with analyst-judge marked healthy.](../images/langfuse-evaluator.png)
 

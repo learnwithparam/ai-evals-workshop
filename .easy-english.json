@@ -755,7 +755,8 @@
   "d90e874eb55e": 1,
   "6acc9d19a128": 1,
   "1775d8a7f30e": 1,
-  "357a747ab655": 1
+  "357a747ab655": 1,
+  "deecc02e8b1a": 1
  },
  "judged": {
   "a5249a9802af256c": {
@@ -7591,6 +7592,14 @@
    "gap": ""
   },
   "36015d7f0f8393b3": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "1c9617aeec7e01ee": {
+   "verdict": "hard",
+   "gap": "'it' has no clear doer in the sentence, 'a person's score' does not say what is scored, and 'fewer than 9 of 10 cases' is a hard phrase to say aloud. Plain words: 'If the judge gets fewer than 9 of 10 answers right, make the rule in judge.md clearer.'"
+  },
+  "6790d136510e3ed5": {
    "verdict": "easy",
    "gap": ""
   }

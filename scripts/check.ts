@@ -2,6 +2,11 @@ import { $ } from "bun";
 
 // bun run check: the gate. Every step must pass with no errors and no warnings. No step calls a model.
 // It needs the analyst's Postgres (bun run setup), because the rules tests use the real database.
+// bun scripts/check.ts --offline runs only the steps that need no database, no uv and no network.
+// .github/workflows/check.yml runs that, so a page or a lint fault fails the pull request.
+
+const offline = process.argv.includes("--offline");
+const OFFLINE = new Set(["Types", "Lint and format", "Learner pages"]);
 
 const expense = "ambient-expense-agent";
 
@@ -22,7 +27,8 @@ const steps: [string, () => Promise<unknown>][] = [
 ];
 
 for (const [name, run] of steps) {
+  if (offline && !OFFLINE.has(name)) continue;
   console.log(`\n== ${name}`);
   await run();
 }
-console.log("\nAll checks passed.");
+console.log(offline ? "\nAll offline checks passed." : "\nAll checks passed.");

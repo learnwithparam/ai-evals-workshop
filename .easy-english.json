@@ -733,7 +733,29 @@
   "dafb95183713": 1,
   "27d83ce41777": 1,
   "6967f05ec709": 1,
-  "53996690f71e": 1
+  "53996690f71e": 1,
+  "d077e55b19fc": 1,
+  "927d9d060e10": 1,
+  "3f8761f98679": 1,
+  "90c2daf1e49d": 1,
+  "226090ea7995": 1,
+  "73aef9699070": 1,
+  "accd49f5509e": 1,
+  "93ee9df9c613": 1,
+  "0e5e3d509264": 1,
+  "0e2e04e285cf": 1,
+  "c671d89b277b": 1,
+  "869f6ec89879": 1,
+  "ff6cd4dd63fe": 1,
+  "82e68f63b7e7": 1,
+  "370e9de189e4": 1,
+  "3df003dc77ce": 1,
+  "cd83c006dd40": 1,
+  "9bf8a6048778": 1,
+  "d90e874eb55e": 1,
+  "6acc9d19a128": 1,
+  "1775d8a7f30e": 1,
+  "357a747ab655": 1
  },
  "judged": {
   "a5249a9802af256c": {
@@ -6585,6 +6607,990 @@
    "gap": ""
   },
   "927efffc3c6b6294": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "ac0496eb5a83c39d": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "93a896eb658551a9": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "0f9386ecff51cdf4": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "371f5e2f787f804c": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "7438440840b8456a": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "116c2d8340fba1dd": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "77cf524c4f77b0be": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "1e31dbea50ba1607": {
+   "verdict": "hard",
+   "gap": "'a true query': say 'a query known to be right' or 'a correct query'."
+  },
+  "0ce650ae91f963a3": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d99c1b210d24f480": {
+   "verdict": "hard",
+   "gap": "\"sampling\" and \"setting sampling\" name a thing the reader has not met. Say \"In the code, this is the setting for how many answers it reads: 1.\""
+  },
+  "fc709e32aeb15385": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "aa71938fcc8e48db": {
+   "verdict": "hard",
+   "gap": "\"sampling\" is not defined on this page. Say what it does in plain words, such as \"the setting for how many answers to pick at random\"."
+  },
+  "ae2bc0df5a0a95fc": {
+   "verdict": "hard",
+   "gap": "\"sampling\" is not defined on this page, and \"Ours is sampling: 1\" is a fragment with no clear subject. Use a full sentence, such as \"Our setting for picking answers at random is 1.\""
+  },
+  "3f64c2f6bdcf8627": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "36be1b36bdd7d4cb": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "711fa1f6fbec5381": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "8d75ed5042949c66": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "cb0b39f96f416d74": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "a7ba99d6d9761428": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "c2f5d85ed9d4066c": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "42db6c36de025dd0": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "319c951042cc9313": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "e88b7288a1cc05c0": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d6051e321e290115": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "994006e51619e2f7": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "00a4ee54244a302b": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "a35fc06b9edefae0": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "81b86bfbf5187eaf": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "01fb94c53ccb6165": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "2574841f9c87ebab": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "e3a5238496f21c73": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "25a14723a7a70129": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "bce747507b2a2c77": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "1b7b6cc9c8975847": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "9008448b10cd4a1a": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "88d53ee9b628c38b": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "6fc70a6ed921c837": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "0c1eba002e326b37": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "4635ce0e39d6020f": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "08ddbbd7bc96f421": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "bbb83393731837c8": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "1e57b50f29c9b769": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "3d758d5cbb85119b": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "2c9d239c2438ee73": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d57400a0c1c092fa": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d890c035334d608c": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "b4efb1623f9b457f": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "979d6db5f50ffa68": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "063260abb2de8f39": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "30c9b2f594980811": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "52e3db3d21bd318b": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "ece9547e36e11d36": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "63a493a3dfcea45c": {
+   "verdict": "hard",
+   "gap": "\"database agent\" stacks two nouns into a name the reader has not met. Say \"the part that works with the database\" instead."
+  },
+  "38421c78959b5347": {
+   "verdict": "hard",
+   "gap": "\"answer writer\" stacks two nouns into a name the reader has not met. Say \"the part that writes the answer\" instead."
+  },
+  "c746cae4634f1af9": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "b97fe047af5c58ec": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d520470c7e8a92eb": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "b8011801d7dc6501": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d72b3066860bca38": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "c5dcbf2eebf9a98b": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "8e61d4c3f5ab845a": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "1c2165f4b7706369": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "5fc9d24e7ce1b635": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "3de3da110278ebd2": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "9be6d3b4f5a96784": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "4815cf0e6a152ff3": {
+   "verdict": "hard",
+   "gap": "\"helpfulness\" is not a word a 12-year-old uses in daily talk. Say \"how helpful the answer is\" instead."
+  },
+  "976f05a4cfb40115": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "2ead4207d4684301": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "8d5de4f4917f1b00": {
+   "verdict": "hard",
+   "gap": "\"a month that nobody can read\" is unclear. Use \"a date that people cannot read\" instead."
+  },
+  "d695d3b1aeb83cb8": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "0fb0866226c02607": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "6af7e4d2e4a3c777": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "e6905521831f3d63": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "87645c7e16f10bcb": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "493932cbd1053b7b": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "745c93f1f47af1cc": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "e3ca2e9b2b07a2fe": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "7165988bd7f85a40": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "ebb45f840b8ecb8e": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "82e9a44020baf763": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "6e524990efe9df10": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "8bd701226437cc69": {
+   "verdict": "hard",
+   "gap": "'checker': say 'checking tool'; 'judge rules': say 'rules for the judge'"
+  },
+  "d7f357def0880a32": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "18cb088e6b8b5fbb": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "8eb5272cb3938209": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "b8014525ebaf41b7": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "7602a2db52509ea1": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "916bac3f7961e91b": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "b4d4e13ca3792290": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "bb7a0daf447ab9c0": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d5e6e979f37772da": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "89c96b6225433eaa": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "0cfccb7ae64a088c": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d1da2ba733175c2c": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "b6c798b333543ca3": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "7350ddb0709edefc": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "4fa66a59d6835e18": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "8eb4d8e01e07e646": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "1e221fc89c211580": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "eb00478ad870426b": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "e1fc83bd4638771b": {
+   "verdict": "hard",
+   "gap": "\"filter\" and \"runs\" are not plain words a new learner knows. Use \"A step picks the checks that ran a query.\""
+  },
+  "174f609ea4a7496f": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "15ce929ebfa42e86": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "7b4902fa4aa46454": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "bd751f4dd1079c29": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "6de9582b700393fb": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "f8d7b8718720acd2": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "40a27ca413f3ca24": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "22cfc7a22985e35f": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "66ea326c3a19de66": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "c5a8bf6e5eb7e714": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "62fc5767175ca991": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "17cee8fa156e43cb": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "00de846110106cde": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "2c27c6c61162a35b": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "1478875d007356f1": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "e49c7e35ce0218fc": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "0705c647103a1d60": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "2257e78865e3feb7": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "328a32d3f95a1111": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "89d67d711c5d8ddf": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "e9791e7f57e1402e": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "00901190bbda6dcc": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "486dc95d284679eb": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "6befdbd6a4560d92": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "e6efda79f9116eb3": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "a24bbe64126e88fa": {
+   "verdict": "hard",
+   "gap": "\"must pass\" is not defined on its own; use \"must-pass case\", the term the page explains"
+  },
+  "8988c16da710b86a": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "339dfd2fa505a1c9": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "fa6505e6d7032153": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "4baa3a0132b30fc7": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "9b31b2f8690a402b": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "b2396712e46b4084": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "0253911bf0062751": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "5b9b741c668b2625": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "7c64780ba649f75e": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "dbfe0428963ef608": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "2a20619a469d60da": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "764699c1c95efb17": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "7b351b634d90c58e": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "dbf4d2a35a67de73": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "c127bdfb88f66fb3": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "072dfe9ad63f2d1d": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "b494c1e53e64b7f2": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "abeabb3243bbf846": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "12e09d603340a3ec": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "6bd23d16c36081a3": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "38cba82015602734": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d7f6b1a60840ad8c": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d14b19e12f3948c0": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "b898e4fd90aee6bc": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "a0627c7b7db16d28": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "dd891cceca08a493": {
+   "verdict": "hard",
+   "gap": "\"agrees on fewer than 9 in 10\" does not say who it agrees with; say \"gives the same score as a person in fewer than 9 out of 10 cases\". Also split the two actions: \"make the rule in judge.md clearer, then run it again\" is a second idea, so put it in its own sentence."
+  },
+  "20ad0dd6ce195eb7": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "6757ccdbcb73b1bc": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "bc2b7b36065a3f43": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "128ef62864a10810": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "2042d099cee58a55": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d48720d811918ca2": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d48ab3b95308902d": {
+   "verdict": "hard",
+   "gap": "'blocked' is not everyday talk for a 12-year-old; use 'stopped' instead. 'blame' is also a stretch; use 'say the model is wrong' instead."
+  },
+  "fa50411d960ae6fb": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "80b72ae34c7c496b": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "b2b12ba0eea40abb": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d6d0dd913ccfb90c": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "34c09370aefa2dfa": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "8a25e31112830759": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "79116815abcde101": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "3f64a894d58b3c9c": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "9ae271a4cb40dd37": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d0a0bfe43c7a6eca": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "5fec9f6ce7582c13": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "0ee749567fea1257": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d5f24e7f4cb04326": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d5285848a01d1937": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "0a3e6757c169e04a": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "c51575f9d3295c98": {
+   "verdict": "hard",
+   "gap": "\"Scores list\" stacks one noun on another to name a thing the reader has not met. Say what the list holds, such as \"This is the list of scores.\""
+  },
+  "dcfc231f3f24bc55": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "28b1f80bc940557e": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "1b3a4fe6f97a831e": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "5075db3fff50f3cf": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "84de3f5c227b92a3": {
+   "verdict": "hard",
+   "gap": "\"a time when the app says no\" does not say what is turned down. Use \"a time when the app will not check the answer\" instead."
+  },
+  "34381a5704c39ac4": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "b2639690ca962a26": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "731ec40f1ce3abe6": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "ff611527d242acbe": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "3419fe69d7407990": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "242f85ffb5f518d8": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "29e8142fcc07d368": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "27ac010ac65efeae": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "61565898911b1924": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "1d417518dd1618b8": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "1c2f61ffb129755c": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "70892a943c8a31ca": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "bd2f3b63f28e1a71": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "3e3dd0a6aac946d7": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "4707f9cf47e86c66": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "2026eda5019ce8f0": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "4a85abebe5e91aef": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "8109ec7175007168": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "33ced0d76cb4d22d": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "bd57511ed672afb9": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "8877b5726a7cbbf4": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d226408dba58abc3": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "22f70676394b6804": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "3a851478649eab3f": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "19dd454033956115": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "b308a595d0cd9f0b": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "2f50c736918587b5": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "e9d677907aa3e6ee": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "bd8f8688a3869394": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "dbbfe627bb070b5d": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "b48c38ac47d5e59a": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "16558e16412c860c": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "10ad0a593e6e0661": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "104697998d9dfd9f": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "57e75bfb623029b0": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "dfe89da4e28037e1": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "1b067509961db245": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "c26ffdd2dab12989": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "b0e94e8af554623e": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "61d94b826f993cdd": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "4eb43499c9d8c52e": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "c606d816c32d7f49": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "b90e1e5657679192": {
+   "verdict": "hard",
+   "gap": "average. Say 'overall score' instead."
+  },
+  "d845766030d63271": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "4c294ba939e68256": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "c44109d74587edea": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "59414a37ab4bba11": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "c55230b6ddd6585f": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "7ec16fa45ad79fd9": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "7d1cd17f64f9de8b": {
+   "verdict": "hard",
+   "gap": "\"checking tool\": use \"the part of Langfuse that checks them\""
+  },
+  "cc14944766fb3531": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "6ee6b9cb6f016fd6": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "4dd8b74f4691f681": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "fe985d41b35a2a74": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "f36e079ae370d838": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "33363a6b29d430e5": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "a140247e4d9c29ff": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d0c2b16f88af2567": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d07d13cf6ed8fae0": {
+   "verdict": "hard",
+   "gap": "\"It\" has no clear doer, \"greeting\" is formal (say \"hello\"), \"code\" is not a word the page explains (say \"the program\"), and \"those\" is unclear (name the things checked, like \"hellos and times\")."
+  },
+  "6d183477c6efa824": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "f71ae23e4fd4c52f": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "936ef0561ea79c63": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "d93860f6f0ee0581": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "f6ba68289386b6ba": {
+   "verdict": "easy",
+   "gap": ""
+  },
+  "36015d7f0f8393b3": {
    "verdict": "easy",
    "gap": ""
   }

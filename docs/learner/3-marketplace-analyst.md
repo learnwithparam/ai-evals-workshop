@@ -25,6 +25,7 @@ Then you fix it. Then you add a real mistake you saw as a new case. These are st
 - **Verdict.** A verdict is the true or false result that the judge gives.
 - **Gate.** The gate is one command that says yes or no to a whole release.
 - **Gateway.** The gateway is a small service. It sends each call to the right model.
+- **Sampling.** Sampling is how many answers the judge reads. A value of 1 means it reads every answer.
 
 ## 2. Picture & Mental Model
 
@@ -35,7 +36,7 @@ Then you fix it. Then you add a real mistake you saw as a new case. These are st
 
 ![Meet the marketplace analyst as our first app.](../images/canvas/meet-the-marketplace-analyst-as-our-first-app.svg)
 
-> **Shows:** These are the steps of the app. A safety check runs. Then the database agent writes a query. The answer writer replies. Code sets the order.
+> **Shows:** These are the steps of the app. A safety check runs. Then the part that works with the database writes a query. The part that writes the answer replies. Code sets the order.
 
 ![See how a quick look misses a fault.](../images/canvas/see-how-a-quick-look-misses-a-fault.svg)
 
@@ -49,9 +50,9 @@ Then you fix it. Then you add a real mistake you saw as a new case. These are st
 
 ![Name each failure from real runs.](../images/canvas/name-each-failure-from-real-runs.svg)
 
-> **Shows:** These are 18 saved answers from the cheaper setup. A score of 4 out of 5 for helpfulness does not show what went wrong. So you read each answer instead. Three kinds of failure appear.
+> **Shows:** These are 18 saved answers from the cheaper setup. A score of 4 out of 5 for how helpful the answer is does not show what went wrong. So you read each answer instead. Three kinds of failure appear.
 
-> Some answers show a month that nobody can read. Some answers change the meaning of the question. Some replies confuse the reader.
+> Some answers show a date that people cannot read. Some answers change the meaning of the question. Some replies confuse the reader.
 
 ![Turn marks into a test set.](../images/canvas/turn-marks-into-a-test-set.svg)
 
@@ -61,11 +62,11 @@ Then you fix it. Then you add a real mistake you saw as a new case. These are st
 
 > **Shows:** This is why checks in the code come before the judge. A judge for everything is slow and costs money. Checks in the code give the same result every time. There are three of them.
 
-> One checks the part of the web address after the site name. One checks the lines of data against a true query. One checks the chart.
+> One checks the part of the web address after the site name. One checks the lines of data against a correct query. One checks the chart.
 
 ![Trust a judge after it agrees.](../images/canvas/trust-a-judge-after-it-agrees.svg)
 
-> **Shows:** This is how you check the judge. Your marks on 18 answers go into a checker in Langfuse, with three judge rules. The first judge disagrees with you on 2 of 18. One clearer rule makes it agree on 17 of 18.
+> **Shows:** This is how you check the judge. Your marks on 18 answers go into a checker in Langfuse. The checker has three rules for the judge. The first judge disagrees with you on 2 of 18. One clearer rule makes it agree on 17 of 18.
 
 ![Keep the judge apart from the gate.](../images/canvas/keep-the-judge-apart-from-the-gate.svg)
 
@@ -85,7 +86,7 @@ Then you fix it. Then you add a real mistake you saw as a new case. These are st
 
 ![Pick the live answers the judge reads.](../images/canvas/pick-the-live-answers-the-judge-reads.svg)
 
-> **Shows:** This is how you choose the answers the judge reads. A filter picks the runs that ran a query. You choose how many answers the judge reads. The trace fills in the rules for the judge.
+> **Shows:** This is how you choose the answers the judge reads. A step picks the checks that ran a query. You choose how many answers the judge reads. The trace fills in the rules for the judge.
 
 ![Look at the release test that runs today.](../images/canvas/look-at-the-release-test-that-runs-today.svg)
 
@@ -112,7 +113,7 @@ The judge and the gate do different jobs. The judge reads one answer. The gate d
 | When to trust it | When it agrees with your marks on at least 9 in 10 and misses no fail | Always. One failed must-pass case means no |
 | Where it runs | On your test set and on live answers | Before a release, in your terminal or in CI |
 
-An average can hide a case that stops the release. For example, 20 of 21 passing sounds good. But if the one fail is a must-pass case, the answer is still **no**.
+An overall score can hide a case that stops the release. For example, 20 of 21 passing sounds good. But if the one fail is a must-pass case, the answer is still **no**.
 
 ## 3. Hands-On Steps
 
@@ -136,7 +137,7 @@ In Langfuse, press `Process queue` and read one answer at a time.
 
 ![One answer in the queue, a month chart with wrong dates, beside the pass or fail, must pass and way it failed fields.](../images/langfuse-mark.png)
 
-> **Shows:** This is one answer next to three boxes. One box holds pass or fail. One box holds must pass. One box holds the way it failed.
+> **Shows:** This is one answer next to three boxes. One box holds pass or fail. One box holds the must-pass mark. One box holds the way it failed.
 
 - Mark each answer as pass or fail. Do not rate it from 1 to 5.
 - Write one line on why, in your own words.
@@ -178,7 +179,7 @@ bun run judge
 
 **Expect:** `The judge agrees on N of 18.` It counts in the gate only if it catches every answer you failed and agrees on at least 9 in 10. Ours agreed on 17 of 18 and missed no fail. On 18 new answers it agreed on all 18.
 
-**Fix if stuck:** If it agrees on fewer than 9 in 10, make the rule in `judge.md` clearer and run it again.
+**Fix if stuck:** If it gives the same score as a person in fewer than 9 out of 10 cases, make the rule in `judge.md` clearer. Then run it again.
 
 ![The Evaluators page in Langfuse with analyst-judge marked healthy.](../images/langfuse-evaluator.png)
 
@@ -206,7 +207,7 @@ bun run gate
 
 **Expect:** `YES, safe to ship.` Ours passed 20 of 21, and the failed case did not have to pass. The cheaper setup cost about 20 times less, and the gate shows what that saving breaks.
 
-**Fix if stuck:** If it says no, read the case that blocked it before you blame the model.
+**Fix if stuck:** If it says no, read the case that stopped it before you say the model is wrong.
 
 ### Step 7: Fix it and run it again
 
@@ -241,12 +242,12 @@ ANALYST_MODEL=claude-haiku-5-5 ANALYST_PROMPTS=short bun run dev
 
 ![The Scores page in Langfuse filtered to analyst-judge, one row per answer with true or false and why.](../images/langfuse-scores.png)
 
-> **Shows:** This is the Scores list. Each row is one verdict.
+> **Shows:** This is the list of scores. Each row is one verdict.
 
 The live judge is a rule with three settings. You see these settings in Langfuse on the tab named Evaluators, where the rules live.
 
-- **Which answers it reads.** Ours reads a run named `analyst-question`, and only when the app ran a query. It skips a greeting or a time when the app says no, because code already checks those. The filter is `FILTER` in [judge.ts](../../13-marketplace-analyst/agent/evals/judge.ts).
-- **How many it reads.** Our judge reads every answer. On a busy app, lower it to save cost. For example, `0.1` reads one answer in ten.
+- **Which answers it reads.** Ours reads a run named `analyst-question`, and only when the app ran a query. The judge skips a hello. It also skips a time when the app will not check the answer. Code already checks those cases. The filter is `FILTER` in [judge.ts](../../13-marketplace-analyst/agent/evals/judge.ts).
+- **How many it reads.** Our judge reads every answer. The code names this setting `sampling`. Our code sets `sampling: 1`. On a busy app, lower it to save cost. For example, `0.1` reads one answer in ten.
 - **What goes into the rules.** The judge fills `judge.md` from the trace. The question comes from the input. The query comes from the extra details on the trace. The answer comes from the output. The part named `MAPPING` in the same file links each of these to its place.
 
 Under Scores, open the tab named Analytics, which has charts. Pick `analyst-judge` to see pass and fail over time.
@@ -309,6 +310,6 @@ Then you are back at the start. You watch, you add what fails, and you run the g
 
 **Question:** The gate passed 20 of 21 cases and still said no. Why did it say no?
 
-**Answer:** The one failed case was a must-pass case. An average can hide a case that stops the release. So one failed must-pass case means no.
+**Answer:** The one failed case was a must-pass case. An overall score can hide a case that stops the release. So one failed must-pass case means no.
 
 **Next:** [4. Test an app that checks spending](4-expense-agent.md)

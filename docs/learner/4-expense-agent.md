@@ -2,7 +2,7 @@
 
 ## 1. Hook & Goal
 
-**The problem:** A cheaper model raised every alert for the expense agent. So the expense agent passed a check of what the tools did. But the replies of the agent left out how risky the claim was. Most of them also left out the advice. The money team would get an alert with no reason.
+**The problem:** A cheaper model raised every alert for the expense agent. So the expense agent passed a check of what the tools did. But the replies of the agent left out how risky the claim was. Most of them also left out the advice. The money team gets an alert with no reason.
 
 **Your goal:** Send one claim and save it as a case. Then run the saved cases on two setups. Today's setup passes 5 of 5.
 
@@ -14,7 +14,7 @@ The cheaper setup passes 0 of 5. These are steps 15 to 18 of the [README](../../
 - **Claim.** A claim is a request to get money back for something you bought.
 - **Alert.** An alert is a message that tells the team that handles money about a claim.
 - **ADK.** ADK is a set of tools for building and testing agents.
-- **Case.** A case is one test. It holds a claim and what the agent should do with it.
+- **Case.** A case is one test. It holds a claim and what the agent must do with it.
 - **Setup.** A setup is a model plus the prompt that goes with it.
 - **Judge.** The judge is a model that reads a reply and says if it follows your rules.
 - **Trace.** A trace is the record of one run of the agent.
@@ -115,6 +115,6 @@ EXPENSE_MODEL=claude-haiku-5-5 EXPENSE_PROMPT=short uv run pytest -m paid
 
 **Question:** Why use `uv run pytest -m paid` for a release and not `uv run adk eval`?
 
-**Answer:** `adk eval` can print `Overall Eval Status: PASSED` even when the judge could not run. Its details then say `NOT_EVALUATED`. The pytest file fails in that case.
+**Answer:** `adk eval` can print `Overall Eval Status: PASSED` even when the judge does not run. Its details then say `NOT_EVALUATED`. The pytest file fails in that case.
 
 **Next:** [5. Choose how to score an answer](5-pick-the-grader.md)

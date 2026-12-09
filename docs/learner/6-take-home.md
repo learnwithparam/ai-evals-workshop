@@ -10,7 +10,7 @@
 
 - **Run.** A run is one time your app answers a question.
 - **Trace.** A trace is the record of one run.
-- **Case.** A case is one test. It holds a question and the answer the app should give.
+- **Case.** A case is one test. It holds a question and the answer the app must give.
 - **Test set.** A test set is the list of all your cases.
 - **Must-pass case.** A must-pass case has to pass before a release.
 - **Code check.** A code check is a few lines of code that test an answer.

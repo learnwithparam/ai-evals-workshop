@@ -11,7 +11,7 @@ In this workshop you build one for a real app. Today's change is a cheaper model
 
 ### New words
 
-- **Case.** A case is one test. It holds a question and the answer the app should give.
+- **Case.** A case is one test. It holds a question and the answer the app must give.
 - **Test set.** The test set is the list of all your cases.
 - **Must-pass case.** A must-pass case has to pass before a release.
 - **Setup.** A setup is a model plus the prompts that go with it.
@@ -91,7 +91,7 @@ bun run check
 Expect: `All checks passed.`
 
 ## Learner pages
-Read these beside the steps. Each one shows what you should see and why it matters.
+Read these beside the steps. Each one shows what you will see and why it matters.
 
 1. Read [the problem](docs/learner/1-the-problem.md).
 2. Learn to [write and read a trace](docs/learner/2-look-inside-one-run.md).
@@ -274,7 +274,7 @@ The rules are in [test_config.json](ambient-expense-agent/expense_agent/test_con
 | `tool_trajectory_avg_score` | Code | Did it call the alert tool, then ask a person? |
 | `rubric_based_final_response_quality_v1` | AI judge, asked 3 times | Does the reply give a risk level, a recommendation and a real reason, and decide nothing by itself? |
 
-**One trap.** `uv run adk eval` prints `Overall Eval Status: PASSED` even when the judge could not run. Its details then say `NOT_EVALUATED`. The pytest file fails in that case, so use it for a release.
+**One trap.** `uv run adk eval` prints `Overall Eval Status: PASSED` even when the judge does not run. Its details then say `NOT_EVALUATED`. The pytest file fails in that case, so use it for a release.
 
 ## What we measured
 We ran the tests on 1 December 2026. We used Anthropic models through the gateway. A model changes from run to run, so your numbers will be different.
@@ -332,4 +332,4 @@ This repo sets up none of them, so nothing warns you here. We did not test an al
 - **A nightly job.** It reads every score of 0 from the link that gives Langfuse data. Then it adds those traces to a waiting list such as `daily-triage`. A person reviews the waiting list each morning.
 - **A message on a bad score.** Open Alerts, pick where the message goes, and choose what to watch. Test it on your own score before you rely on it.
 
-For example, a check that looks for leaks should reach a person in minutes. A check on the tone of the answer can wait for the waiting list in the morning.
+For example, a check that looks for leaks must reach a person in minutes. A check on the tone of the answer can wait for the waiting list in the morning.

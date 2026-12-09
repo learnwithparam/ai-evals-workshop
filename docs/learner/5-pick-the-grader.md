@@ -21,7 +21,7 @@
 <!-- canvas -->
 ![Pick the grader for each risk.](../images/canvas/pick-the-grader-for-each-risk.svg)
 
-> **Shows:** This is how to pick a grader for each risk. If code can tell, use a code check. If a secret could leak, use code and a fake secret. Send only a question about how the answer sounds to an AI judge.
+> **Shows:** This is how to pick a grader for each risk. If code can tell, use a code check. If a secret can leak, use code and a fake secret. Send only a question about how the answer sounds to an AI judge.
 
 <!-- /canvas -->
 
@@ -57,7 +57,7 @@ Read the table. For each row, find the file in this repo, if there is one.
 ### Step 2: Apply the rule of thumb
 
 1. **Can a few lines of code check it?** Use a code check.
-2. **Could it leak a secret or break a rule that must never break?** Use a code check. Add a planted fake secret. Never trust an AI judge with a rule that allows no failure.
+2. **Can it leak a secret or break a rule that must never break?** Use a code check. Add a planted fake secret. Never trust an AI judge with a rule that allows no failure.
 3. **Is it about how the answer sounds, how clear it is or how it works things out?** Use an AI judge. First check it against your own scores, as in [part 3](3-marketplace-analyst.md).
 
 **Expect:** each risk of your app lands on one of the three lines.
@@ -71,7 +71,7 @@ Read the table. For each row, find the file in this repo, if there is one.
 
 ## 5. Self-Check
 
-**Question:** Why can an AI judge miss a leak that a code check would catch?
+**Question:** Why can an AI judge miss a leak that a code check catches?
 
 **Answer:** A judge reads for sense, not for the exact words. A code check looks for the exact secret and fails the run when it shows up.
 

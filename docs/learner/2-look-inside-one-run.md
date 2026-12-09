@@ -2,7 +2,7 @@
 
 ## 1. Hook & Goal
 
-**The problem:** A seller asked for orders in each month of 2018. The first row should show January 2018. It showed December 2017. So the whole chart was one month too early. The seller would still trust it.
+**The problem:** A seller asked for orders in each month of 2018. The first row must show January 2018. It showed December 2017. So the whole chart was one month too early. The seller still trusts it.
 
 The server sent a normal reply, so no record showed an error. You can only see the problem when you compare the answer with the question. The steps inside the run then show where it went wrong.
 

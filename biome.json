@@ -15,9 +15,7 @@
       "!**/next-env.d.ts",
       "!**/*.md",
       "!docs/images",
-      "!scripts/learner-clarity.mjs",
-      "!scripts/plain-english.mjs",
-      "!.easy-english.json"
+      "!scripts/plain-rules.mjs"
     ]
   },
   "formatter": {

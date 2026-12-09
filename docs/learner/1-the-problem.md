@@ -2,9 +2,9 @@
 
 ## 1. Hook & Goal
 
-**The problem:** A seller asks our app for the orders in each month, January to August 2018. The app asks the data a question, runs it and answers. The answer reads well. But the first month should be January 2018, and it shows as December 2017. The seller reads a chart that is off by one month.
+**The problem:** A seller asks our app for the orders in each month, January to August 2018. The app asks the data a question, runs it and answers. The answer reads well. But the first month must be January 2018, and it shows as December 2017. The seller reads a chart that is off by one month.
 
-The app showed no error and sent no warning. In a demo, nobody would notice.
+The app showed no error and sent no warning. In a demo, nobody notices.
 
 **Your goal:** Set up the workshop. Then learn the six layers of a test that catches this mistake. At the end of the workshop one command says yes or no to a release.
 
@@ -33,7 +33,7 @@ A test for an AI feature has three parts. The test checks how good the answers a
 - **A check on each case:** pass or fail. Code checks what code can tell. A **judge** checks the rest. A judge is a model that reads the answer against your rules. It counts only once it agrees with a person.
 - **Must-pass cases:** Some cases stop a release when they fail.
 
-For the person who decides what the app should do, the test is the rulebook, written as cases. For an engineer, it is a set of tests.
+For the person who decides what the app must do, the test is the rulebook, written as cases. For an engineer, it is a set of tests.
 
 <!-- canvas -->
 ![Meet the test you will build.](../images/canvas/meet-the-test-you-will-build.svg)

@@ -15,7 +15,7 @@ Then you fix it. Then you add a real mistake you saw as a new case. These are st
 - **Prompt.** A prompt is the text that tells the model what to do.
 - **Query.** A query is a question that the app asks the database.
 - **Trace.** A trace is the record of one run of the app.
-- **Case.** A case is one test. It holds a question and the answer the app should give.
+- **Case.** A case is one test. It holds a question and the answer the app must give.
 - **Test set.** A test set is the list of all your cases.
 - **Must-pass case.** A must-pass case is a case that has to pass before a release.
 - **Mark.** A mark is a score you give an answer: pass or fail, with one line on why.
@@ -94,7 +94,7 @@ Then you fix it. Then you add a real mistake you saw as a new case. These are st
 
 <!-- /canvas -->
 
-Three labels carry the whole test. Your team sets them once, before anyone marks. One person decides what the product should do. Another person writes the code.
+Three labels carry the whole test. Your team sets them once, before anyone marks. One person decides what the product must do. Another person writes the code.
 
 The two of them agree on the labels together. Then every person marks the same way. `bun run setup` makes them in Langfuse.
 
@@ -266,7 +266,7 @@ Open the failed trace, press `Add to`, then Dataset, then `analyst-gold`. Clear 
 
 **Expect:** `analyst-gold` has one more item, with your question.
 
-**Fix if stuck:** If the new case passes when it should fail, check that you cleared Expected output.
+**Fix if stuck:** If the new case passes when it must fail, check that you cleared Expected output.
 
 ![The items of analyst-gold, the question added from the app at the top.](../images/langfuse-added.png)
 

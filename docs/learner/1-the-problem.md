@@ -2,6 +2,8 @@
 
 ## 1. Hook & Goal
 
+**The app:** A marketplace analyst. A seller asks it for order counts from a database, and it answers with a table or a chart.
+
 **The problem:** A seller asks our app for the orders in each month, January to August 2018. The app asks the data a question, runs it and answers. The answer reads well. But the first month must be January 2018, and it shows as December 2017. The seller reads a chart that is off by one month.
 
 The app showed no error and sent no warning. In a demo, nobody notices.

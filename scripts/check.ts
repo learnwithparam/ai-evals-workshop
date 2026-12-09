@@ -6,7 +6,7 @@ import { $ } from "bun";
 // .github/workflows/check.yml runs that, so a page or a lint fault fails the pull request.
 
 const offline = process.argv.includes("--offline");
-const OFFLINE = new Set(["Types", "Lint and format", "Plain writing"]);
+const OFFLINE = new Set(["Types", "Lint and format", "Plain writing", "First page app"]);
 
 const expense = "ambient-expense-agent";
 
@@ -19,6 +19,8 @@ const steps: [string, () => Promise<unknown>][] = [
   ],
   // A copy from learnwithparam/teach. Change it there, then copy.
   ["Plain writing", () => $`node scripts/plain-rules.mjs README.md docs/learner/*.md`],
+  // A copy from learnwithparam/teach. The first lesson page names the app before the problem.
+  ["First page app", () => $`node scripts/app-hook.mjs docs/learner/1-the-problem.md`],
   ["Expense agent lockfile", () => $`uv lock --check`.cwd(expense)],
   ["Expense agent lint", () => $`uv run ruff check .`.cwd(expense)],
   ["Expense agent format", () => $`uv run ruff format --check .`.cwd(expense)],

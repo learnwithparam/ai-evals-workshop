@@ -24,14 +24,16 @@ The cheaper setup passes 0 of 5. These are steps 15 to 18 of the [README](../../
 <!-- canvas -->
 ![Meet the expense agent as our second app.](../images/canvas/meet-the-expense-agent-as-our-second-app.svg)
 
-![Save a good run as a test.](../images/canvas/save-a-good-run-as-a-test.svg)
-
-![Gate the expense agent change.](../images/canvas/gate-the-expense-agent-change.svg)
-<!-- /canvas -->
 
 > **Shows:** A person sends a flight claim for 480 dollars. A step that checks the amount sends any claim of 100 dollars or more to review. An agent that checks the claim writes the reason. A tool that sends an alert tells the money team. A manager says yes or no to the claim.
+![Save a good run as a test.](../images/canvas/save-a-good-run-as-a-test.svg)
+
+
 > **Shows:** You send a flight claim by hand to the expense agent. ADK web shows the trace. You save the run as a case. The new case joins the five cases that the repo keeps.
+![Gate the expense agent change.](../images/canvas/gate-the-expense-agent-change.svg)
+
 > **Shows:** The test command runs five cases on the cheaper setup. The test checks the steps the tool takes. The AI judge reads each reply three times.
+<!-- /canvas -->
 
 Each reply gets two checks based on rules.
 

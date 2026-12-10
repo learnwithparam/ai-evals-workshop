@@ -20,9 +20,9 @@
 
 <!-- canvas -->
 ![Pick the grader for each risk.](../images/canvas/pick-the-grader-for-each-risk.svg)
-<!-- /canvas -->
 
 > **Shows:** This is how to pick a grader for each risk. If code can tell, use a code check. If a secret can leak, use code and a fake secret. Send only a question about how the answer sounds to an AI judge.
+<!-- /canvas -->
 
 An AI judge is one kind of grader. It is also the slowest kind. It costs money, and it can be wrong in its own ways.
 

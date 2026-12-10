@@ -40,29 +40,23 @@ For the person who decides what the app must do, the test is the rulebook, writt
 <!-- canvas -->
 ![Meet the test you will build.](../images/canvas/meet-the-test-you-will-build.svg)
 
-> **Shows:** We build the whole test today. We swap in the cheaper model. We look at it fast. It looks fine. Then the release test says yes or no.
-
 ![See the five problems every test must solve.](../images/canvas/see-the-five-problems-every-test-must-solve.svg)
-
-> **Shows:** Every test must solve five problems. Each one matches a step.
 
 ![See how a team checks a change today.](../images/canvas/see-how-a-team-checks-a-change-today.svg)
 
-> **Shows:** A team wants a cheaper model. One person reads five answers. Later, a wrong answer reaches users.
-
 ![Look inside the release test.](../images/canvas/look-inside-the-release-test.svg)
-
-> **Shows:** This is what one run of the release test checks.
 
 ![Follow the six layers from log to release.](../images/canvas/follow-the-six-layers-from-log-to-release.svg)
 
-> **Shows:** We check six layers in order, from the saved run to the release gate.
-
 ![Make the test safe to trust.](../images/canvas/make-the-test-safe-to-trust.svg)
-
-> **Shows:** This is what makes the test safe to trust.
-
 <!-- /canvas -->
+
+> **Shows:** We build the whole test today. We swap in the cheaper model. We look at it fast. It looks fine. Then the release test says yes or no.
+> **Shows:** Every test must solve five problems. Each one matches a step.
+> **Shows:** A team wants a cheaper model. One person reads five answers. Later, a wrong answer reaches users.
+> **Shows:** This is what one run of the release test checks.
+> **Shows:** We check six layers in order, from the saved run to the release gate.
+> **Shows:** This is what makes the test safe to trust.
 
 The test has six **layers**. A layer is one part of the test with one job. Each layer exists because the one before it cannot do that job alone.
 

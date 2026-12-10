@@ -22,10 +22,9 @@
 
 <!-- canvas -->
 ![Use the same five steps on your app.](../images/canvas/use-the-same-five-steps-on-your-app.svg)
+<!-- /canvas -->
 
 > **Shows:** These are the same five steps on your own app. 20 real runs become pass or fail marks. Then the marks become cases. Then you add checks and a gate before each change. After a release, live runs add new bugs.
-
-<!-- /canvas -->
 
 Six things you learned help with any app:
 

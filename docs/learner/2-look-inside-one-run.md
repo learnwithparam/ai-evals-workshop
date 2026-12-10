@@ -23,10 +23,9 @@ The server sent a normal reply, so no record showed an error. You can only see t
 
 <!-- canvas -->
 ![Save every run as a trace.](../images/canvas/save-every-run-as-a-trace.svg)
+<!-- /canvas -->
 
 > **Shows:** This is the code that records traces. It records each step and gives it a label. It also shows the list of runs, with the slow ones first.
-
-<!-- /canvas -->
 
 ![One trace of the analyst in Langfuse. The tree on the left lists each step. The right side shows a month chart answer with the wrong January date.](../images/langfuse-trace.png)
 

@@ -305,9 +305,9 @@ It uses the `workshop-judge` connection. The two places that make the request ar
 
 <!-- canvas -->
 ![Stop a bad change with a gate.](docs/images/canvas/stop-a-bad-change-with-a-gate.svg)
+<!-- /canvas -->
 
 > **Shows:** A test that has to pass can fail. If it does, the release stops.
-<!-- /canvas -->
 
 This test runs before each change. A case must pass. If it fails, the answer is no.
 

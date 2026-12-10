@@ -32,62 +32,62 @@ Then you fix it. Then you add a real mistake you saw as a new case. These are st
 <!-- canvas -->
 ![Follow one month question from trace to gate.](../images/canvas/follow-one-month-question-from-trace-to-gate.svg)
 
-> **Shows:** One question about a month, from start to end. You save it in Langfuse as a trace and mark it as a fail. You keep it as a case. Checks in the code and the judge test it. Then the gate says no to the cheaper setup.
 
+> **Shows:** One question about a month, from start to end. You save it in Langfuse as a trace and mark it as a fail. You keep it as a case. Checks in the code and the judge test it. Then the gate says no to the cheaper setup.
 ![Meet the marketplace analyst as our first app.](../images/canvas/meet-the-marketplace-analyst-as-our-first-app.svg)
 
-> **Shows:** These are the steps of the app. A safety check runs. Then the part that works with the database writes a query. The part that writes the answer replies. Code sets the order.
 
+> **Shows:** These are the steps of the app. A safety check runs. Then the part that works with the database writes a query. The part that writes the answer replies. Code sets the order.
 ![See how a quick look misses a fault.](../images/canvas/see-how-a-quick-look-misses-a-fault.svg)
 
-> **Shows:** The team switches to the cheaper setup through the gateway. One person reads five answers. The label for the month shows January as December 2017.
 
+> **Shows:** The team switches to the cheaper setup through the gateway. One person reads five answers. The label for the month shows January as December 2017.
 ![Set the three labels before anyone marks.](../images/canvas/set-the-three-labels-before-anyone-marks.svg)
+
 
 > **Shows:** This is how the setup command makes the labels. Then a person adds three things. The first is pass or fail.
 
 > The second is a mark that says the case must pass. The third is a name for the failure. One prompt rule fixes the biggest group of failures.
-
 ![Name each failure from real runs.](../images/canvas/name-each-failure-from-real-runs.svg)
+
 
 > **Shows:** These are 18 saved answers from the cheaper setup. A score of 4 out of 5 for how helpful the answer is does not show what went wrong. So you read each answer instead. Three kinds of failure appear.
 
 > Some answers show a date that people cannot read. Some answers change the meaning of the question. Some replies confuse the reader.
-
 ![Turn marks into a test set.](../images/canvas/turn-marks-into-a-test-set.svg)
 
-> **Shows:** You save 18 marked answers and three safety questions into one test set in Langfuse. Then a person turns on the switch that marks a case as must-pass.
 
+> **Shows:** You save 18 marked answers and three safety questions into one test set in Langfuse. Then a person turns on the switch that marks a case as must-pass.
 ![Check with code before a judge.](../images/canvas/check-with-code-before-a-judge.svg)
+
 
 > **Shows:** This is why checks in the code come before the judge. A judge for everything is slow and costs money. Checks in the code give the same result every time. There are three of them.
 
 > One checks the part of the web address after the site name. One checks the lines of data against a correct query. One checks the chart.
-
 ![Trust a judge after it agrees.](../images/canvas/trust-a-judge-after-it-agrees.svg)
 
-> **Shows:** This is how you check the judge. Your marks on 18 answers go into a checker in Langfuse. The checker has three rules for the judge. The first judge disagrees with you on 2 of 18. One clearer rule makes it agree on 17 of 18.
 
+> **Shows:** This is how you check the judge. Your marks on 18 answers go into a checker in Langfuse. The checker has three rules for the judge. The first judge disagrees with you on 2 of 18. One clearer rule makes it agree on 17 of 18.
 ![Keep the judge apart from the gate.](../images/canvas/keep-the-judge-apart-from-the-gate.svg)
 
-> **Shows:** The gate reads three things. The judge gives one verdict. The checks in the code and the must-pass marks are the other two.
 
+> **Shows:** The gate reads three things. The judge gives one verdict. The checks in the code and the must-pass marks are the other two.
 ![Stop a bad change with a gate.](../images/canvas/stop-a-bad-change-with-a-gate.svg)
 
-> **Shows:** The 21 cases run on the cheaper setup in a test run in Langfuse. The share of cases that pass looks close to good. But the gate looks at each must-pass case.
 
+> **Shows:** The 21 cases run on the cheaper setup in a test run in Langfuse. The share of cases that pass looks close to good. But the gate looks at each must-pass case.
 ![Fix one fault then run the test again.](../images/canvas/fix-one-fault-then-run-the-test-again.svg)
 
-> **Shows:** A person reads the failed run. Two prompt lines put the rule about months back. The same 21 cases run once more. A new real mistake becomes a new case.
 
+> **Shows:** A person reads the failed run. Two prompt lines put the rule about months back. The same 21 cases run once more. A new real mistake becomes a new case.
 ![Watch live answers after a release.](../images/canvas/watch-live-answers-after-a-release.svg)
 
-> **Shows:** A seller asks a question. The app answers on the cheaper setup. A wrong answer shows no error. The judge scores it. If the judge fails the answer, that answer adds one more case to the test set.
 
+> **Shows:** A seller asks a question. The app answers on the cheaper setup. A wrong answer shows no error. The judge scores it. If the judge fails the answer, that answer adds one more case to the test set.
 ![Pick the live answers the judge reads.](../images/canvas/pick-the-live-answers-the-judge-reads.svg)
 
-> **Shows:** This is how you choose the answers the judge reads. A step picks the checks that ran a query. You choose how many answers the judge reads. The trace fills in the rules for the judge.
 
+> **Shows:** This is how you choose the answers the judge reads. A step picks the checks that ran a query. You choose how many answers the judge reads. The trace fills in the rules for the judge.
 ![Look at the release test that runs today.](../images/canvas/look-at-the-release-test-that-runs-today.svg)
 
 > **Shows:** This is the test as it runs today. It has traces, marked answers and a test set of 22 cases. A judge you trust and a gate block the cheaper setup.

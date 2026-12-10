@@ -8,6 +8,9 @@ import { registerTelemetry } from "ai";
 // The web server (instrumentation.ts) and every script that asks the model call startTracing() once.
 // Model calls name themselves with: telemetry: { functionId: "<what it does>" }
 
+// The name this course writes under in Langfuse. The review scripts and the judge read it too.
+export const environment = () => process.env.LANGFUSE_TRACING_ENVIRONMENT || "ai-evals";
+
 let provider: NodeTracerProvider | undefined;
 
 export function startTracing(): void {
@@ -19,7 +22,7 @@ export function startTracing(): void {
         secretKey: required("LANGFUSE_SECRET_KEY"),
         baseUrl: required("LANGFUSE_BASE_URL"),
         // Its own environment, so evaluators that watch other apps in the same project leave these alone.
-        environment: process.env.LANGFUSE_TRACING_ENVIRONMENT || "ai-evals",
+        environment: environment(),
       }),
     ],
   });

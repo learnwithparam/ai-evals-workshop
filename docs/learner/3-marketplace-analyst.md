@@ -245,7 +245,7 @@ ANALYST_MODEL=claude-haiku-5-5 ANALYST_PROMPTS=short bun run dev
 
 The live judge is a rule with three settings. You see these settings in Langfuse on the tab named Evaluators, where the rules live.
 
-- **Which answers it reads.** Ours reads a run named `analyst-question`, and only when the app ran a query. The judge skips a hello. It also skips a time when the app will not check the answer. Code already checks those cases. The filter is `FILTER` in [judge.ts](../../13-marketplace-analyst/agent/evals/judge.ts).
+- **Which answers it reads.** Ours reads a run named `analyst-question` in the environment `ai-evals`, and only when the app ran a query. So it never marks the runs of another app that shares your Langfuse. The judge skips a hello. It also skips a time when the app will not check the answer. Code already checks those cases. The filter is `FILTER` in [judge.ts](../../13-marketplace-analyst/agent/evals/judge.ts).
 - **How many it reads.** Our judge reads every answer. The code names this setting `sampling`. Our code sets `sampling: 1`. On a busy app, lower it to save cost. For example, `0.1` reads one answer in ten.
 - **What goes into the rules.** The judge fills `judge.md` from the trace. The question comes from the input. The query comes from the extra details on the trace. The answer comes from the output. The part named `MAPPING` in the same file links each of these to its place.
 

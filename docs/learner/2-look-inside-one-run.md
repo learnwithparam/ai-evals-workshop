@@ -72,11 +72,11 @@ Open the trace in the picture above, or any `analyst-question` run in Langfuse, 
 
 **Expect:** you find the month shown as a date, with the count right. No error was raised, so only a person reading the trace sees it.
 
-**Fix if stuck:** If you see no trace, open the page named Tracing in Langfuse and show only the runs named `analyst-question`.
+**Fix if stuck:** If you see no trace, open the page named Tracing in Langfuse. Show only the runs named `analyst-question` in the environment `ai-evals`.
 
 ### Step 3: Watch many runs
 
-Open the page named Tracing in Langfuse and show only the runs named `analyst-question`. Press the `Latency (s)` heading. It shows how long each run took, and the slow runs come first.
+Open the page named Tracing in Langfuse and show only the runs named `analyst-question` in the environment `ai-evals`. An environment is a label that keeps the runs of one app apart from the rest. Press the `Latency (s)` heading. It shows how long each run took, and the slow runs come first.
 
 ![The Tracing list in Langfuse, one row for each question with its answer and time.](../images/langfuse-traces.png)
 

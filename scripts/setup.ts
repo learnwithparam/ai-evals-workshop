@@ -4,6 +4,7 @@ import { model, required } from "@bootcamp/model";
 import { priceOf, readPrices } from "@bootcamp/model/cost";
 import { $ } from "bun";
 import { CONNECTION, hasConnection } from "../13-marketplace-analyst/agent/evals/judge";
+import { whenPriced } from "./priced";
 
 // bun run setup: everything a fresh clone needs, in order. Safe to run again.
 
@@ -200,11 +201,13 @@ Then run \`bun run setup\` again.`);
   }
   const { generateText } = await import("ai");
   const ask = () =>
-    generateText({
-      model: model("claude-haiku-5-5"),
-      maxOutputTokens: 128,
-      prompt: "Reply with the word ready.",
-    });
+    whenPriced(() =>
+      generateText({
+        model: model("claude-haiku-5-5"),
+        maxOutputTokens: 128,
+        prompt: "Reply with the word ready.",
+      }),
+    );
   const reply = await ask().catch(async (error) => {
     if (!refused(error) || !call) throw error;
     console.log("The gateway refused the key in .env, so setup makes a new one.");

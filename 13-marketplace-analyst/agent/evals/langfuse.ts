@@ -1,3 +1,5 @@
+import { environment } from "@bootcamp/tracing";
+
 // The few Langfuse public API calls the review loop needs.
 
 export const QUEUE = "analyst-review";
@@ -32,8 +34,16 @@ async function every<T>(path: string): Promise<T[]> {
   return rows;
 }
 
+// Other apps share this Langfuse project and use the same trace names. These are this course's own:
+// the app and its scripts, and the runs the SDK makes for an experiment.
+export const environments = () => [environment(), "sdk-experiment"];
+
+export const ours = <T extends { environment: string }>(rows: T[]) =>
+  rows.filter((row) => environments().includes(row.environment));
+
 export type Trace = {
   traceId: string;
+  environment: string;
   startTime: string;
   input: string;
   output: string;
@@ -44,7 +54,7 @@ export type Trace = {
 // Every observation with this name, newest first.
 export async function observations(name: string): Promise<Trace[]> {
   const rows = await every<Trace>(`v2/observations?name=${name}&fields=core,basic,io,metadata,trace_context`);
-  return rows.sort((a, b) => b.startTime.localeCompare(a.startTime));
+  return ours(rows).sort((a, b) => b.startTime.localeCompare(a.startTime));
 }
 
 // Every question the analyst was asked.

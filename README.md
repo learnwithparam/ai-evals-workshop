@@ -327,7 +327,9 @@ It checks the rules for the data and the style of the code. It also runs the tes
 ## Beyond the workshop: alerts
 Langfuse has an Alerts page. It can send a message to Slack, to GitHub Actions or to PagerDuty. It can also send a message to a web address you set up. It sends the message when cost, quality or speed moves out of range.
 
-This repo sets up none of them, so nothing warns you here. We did not test an alert on the score of the judge. Teams add one of two things.
+This repo sets up none of them, so nothing warns you here. The [Langfuse observability workshop](https://github.com/learnwithparam/langfuse-observability-workshop) sets up three alerts on this same app and sends them to a team chat.
+
+We did not test an alert on the score of the judge. Teams add one of two things.
 
 - **A nightly job.** It reads every score of 0 from the link that gives Langfuse data. Then it adds those traces to a waiting list such as `daily-triage`. A person reviews the waiting list each morning.
 - **A message on a bad score.** Open Alerts, pick where the message goes, and choose what to watch. Test it on your own score before you rely on it.

@@ -30,6 +30,7 @@ const judgeModel = () =>
 export const FILTER = [
   { type: "stringOptions", column: "name", operator: "any of", value: ["analyst-question", REPLAY] },
   { type: "stringObject", column: "metadata", key: "queried", operator: "=", value: "yes" },
+  { type: "stringOptions", column: "environment", operator: "any of", value: lf.environments() },
 ];
 
 const definition = () => ({
